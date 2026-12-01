@@ -154,7 +154,7 @@
   --muted-foreground: rgb(12, 12, 29);
   --accent: rgb(0, 120, 96);
   --accent-foreground: rgb(255, 255, 255);
-  --border: rgb(130, 136, 158);
+  --border: rgb(100, 106, 132);
   --chart-1: rgb(255, 0, 200);
   --chart-2: rgb(144, 0, 255);
   --chart-3: rgb(0, 229, 255);
@@ -165,7 +165,7 @@
   --popover-foreground: rgb(12, 12, 29);
   --destructive: rgb(200, 45, 0);
   --destructive-foreground: rgb(255, 255, 255);
-  --input: rgb(130, 136, 158);
+  --input: rgb(100, 106, 132);
   --ring: rgb(255, 0, 200);
   --radius: 0.5rem;
   /* Sidebar */
@@ -175,7 +175,7 @@
   --sidebar-primary-foreground: rgb(255, 255, 255);
   --sidebar-accent: rgb(0, 255, 204);
   --sidebar-accent-foreground: rgb(12, 12, 29);
-  --sidebar-border: rgb(130, 136, 158);
+  --sidebar-border: rgb(100, 106, 132);
   --sidebar-ring: rgb(255, 0, 200);
   /* Fonts */
   --font-sans: Outfit, sans-serif;
@@ -221,8 +221,8 @@
   --accent-foreground: rgb(255, 255, 255);
   --destructive: rgb(190, 40, 40);
   --destructive-foreground: rgb(255, 255, 255);
-  --border: rgb(128, 139, 180);
-  --input: rgb(128, 139, 180);
+  --border: rgb(95, 105, 150);
+  --input: rgb(95, 105, 150);
   --ring: rgb(0, 158, 132);
   --chart-1: rgb(0, 158, 132);
   --chart-2: rgb(0, 120, 100);
@@ -235,7 +235,7 @@
   --sidebar-primary-foreground: rgb(255, 255, 255);
   --sidebar-accent: rgb(255, 255, 255);
   --sidebar-accent-foreground: rgb(8, 12, 28);
-  --sidebar-border: rgb(128, 139, 180);
+  --sidebar-border: rgb(95, 105, 150);
   --sidebar-ring: rgb(0, 158, 132);
   --font-sans: "JetBrains Mono", monospace;
   --font-serif: serif;
@@ -749,8 +749,8 @@
   --accent-foreground: rgb(255, 255, 255);
   --destructive: rgb(153, 27, 27);
   --destructive-foreground: rgb(255, 255, 255);
-  --border: rgb(140, 138, 128);
-  --input: rgb(140, 138, 128);
+  --border: rgb(105, 103, 95);
+  --input: rgb(105, 103, 95);
   --ring: rgb(201, 100, 66);
   --chart-1: rgb(176, 87, 48);
   --chart-2: rgb(156, 135, 245);
@@ -763,7 +763,7 @@
   --sidebar-primary-foreground: rgb(251, 251, 251);
   --sidebar-accent: rgb(233, 230, 220);
   --sidebar-accent-foreground: rgb(52, 52, 52);
-  --sidebar-border: rgb(140, 138, 128);
+  --sidebar-border: rgb(105, 103, 95);
   --sidebar-ring: rgb(201, 100, 66);
   --font-sans: system-ui, -apple-system, sans-serif;
   --font-serif: ui-serif, Georgia, serif;
@@ -886,8 +886,8 @@
   --accent-foreground: rgb(255, 255, 255);
   --destructive: rgb(185, 40, 30);
   --destructive-foreground: rgb(246, 241, 231);
-  --border: rgb(140, 130, 112);
-  --input: rgb(140, 130, 112);
+  --border: rgb(110, 100, 85);
+  --input: rgb(110, 100, 85);
   --ring: rgb(195, 72, 10);
   --chart-1: rgb(195, 72, 10);
   --chart-2: rgb(28, 138, 178);
@@ -900,7 +900,7 @@
   --sidebar-primary-foreground: rgb(246, 241, 231);
   --sidebar-accent: rgb(246, 241, 231);
   --sidebar-accent-foreground: rgb(14, 10, 28);
-  --sidebar-border: rgb(140, 130, 112);
+  --sidebar-border: rgb(110, 100, 85);
   --sidebar-ring: rgb(195, 72, 10);
   --font-sans: "Rajdhani", system-ui, sans-serif;
   --font-serif: "Rajdhani", serif;
