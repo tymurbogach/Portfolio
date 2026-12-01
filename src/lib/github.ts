@@ -4,6 +4,21 @@ const GITHUB_API_URL = "https://api.github.com/repos";
 const GITHUB_RAW_URL = "https://raw.githubusercontent.com";
 const REQUEST_TIMEOUT_MS = 5_000;
 
+// Live stars refresh on every server restart only while the cache below
+// lives forever. Expire entries so long-running processes pick up new
+// stars without a redeploy. A failed fetch also used to stick until
+// restart; TTL lets the next window retry instead of serving stale
+// frontmatter indefinitely.
+const GITHUB_CACHE_MS = 10 * 60 * 1000;
+
+// Authenticated requests get 5 000 req/h instead of 60 req/h for the
+// shared IP. Without a token the sync silently falls back to the
+// githubStars value in the markdown files.
+const GITHUB_TOKEN =
+  import.meta.env.GITHUB_TOKEN ??
+  process.env.GITHUB_TOKEN ??
+  process.env.GITHUB_PERSONAL_ACCESS_TOKEN;
+
 interface GitHubRepository {
   description: string | null;
   html_url: string;
@@ -11,8 +26,46 @@ interface GitHubRepository {
   stargazers_count: number;
 }
 
-const repositoryRequests = new Map<string, Promise<GitHubRepository | null>>();
-const readmeRequests = new Map<string, Promise<string | null>>();
+interface CacheEntry<T> {
+  promise: Promise<T>;
+  expiry: number;
+}
+
+const repositoryRequests = new Map<
+  string,
+  CacheEntry<GitHubRepository | null>
+>();
+const readmeRequests = new Map<string, CacheEntry<string | null>>();
+
+function getCached<T>(
+  cache: Map<string, CacheEntry<T>>,
+  key: string,
+): Promise<T> | null {
+  const entry = cache.get(key);
+  if (!entry) return null;
+  if (Date.now() >= entry.expiry) {
+    cache.delete(key);
+    return null;
+  }
+  return entry.promise;
+}
+
+function setCached<T>(
+  cache: Map<string, CacheEntry<T>>,
+  key: string,
+  promise: Promise<T>,
+): Promise<T> {
+  cache.set(key, { promise, expiry: Date.now() + GITHUB_CACHE_MS });
+  return promise;
+}
+
+function githubHeaders(): Record<string, string> {
+  return {
+    Accept: "application/vnd.github+json",
+    "User-Agent": "portfolio",
+    ...(GITHUB_TOKEN ? { Authorization: `Bearer ${GITHUB_TOKEN}` } : {}),
+  };
+}
 
 function isGitHubRepository(value: unknown): value is GitHubRepository {
   if (!value || typeof value !== "object") return false;
@@ -45,7 +98,7 @@ async function fetchGitHubRepository(
 ): Promise<GitHubRepository | null> {
   try {
     const response = await fetch(`${GITHUB_API_URL}/${repository}`, {
-      headers: { Accept: "application/vnd.github+json" },
+      headers: githubHeaders(),
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
 
@@ -61,12 +114,13 @@ async function fetchGitHubRepository(
 function getGitHubRepository(
   repository: string,
 ): Promise<GitHubRepository | null> {
-  const request = repositoryRequests.get(repository);
-  if (request) return request;
-
-  const nextRequest = fetchGitHubRepository(repository);
-  repositoryRequests.set(repository, nextRequest);
-  return nextRequest;
+  const cached = getCached(repositoryRequests, repository);
+  if (cached) return cached;
+  return setCached(
+    repositoryRequests,
+    repository,
+    fetchGitHubRepository(repository),
+  );
 }
 
 async function fetchGitHubReadme(repository: string): Promise<string | null> {
@@ -74,6 +128,7 @@ async function fetchGitHubReadme(repository: string): Promise<string | null> {
     const response = await fetch(
       `${GITHUB_RAW_URL}/${repository}/HEAD/README.md`,
       {
+        headers: { "User-Agent": "portfolio" },
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       },
     );
@@ -86,12 +141,9 @@ async function fetchGitHubReadme(repository: string): Promise<string | null> {
 }
 
 function getGitHubReadme(repository: string): Promise<string | null> {
-  const request = readmeRequests.get(repository);
-  if (request) return request;
-
-  const nextRequest = fetchGitHubReadme(repository);
-  readmeRequests.set(repository, nextRequest);
-  return nextRequest;
+  const cached = getCached(readmeRequests, repository);
+  if (cached) return cached;
+  return setCached(readmeRequests, repository, fetchGitHubReadme(repository));
 }
 
 function getFirstReadmeImage(markdown: string): string | null {

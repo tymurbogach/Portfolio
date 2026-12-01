@@ -1,9 +1,9 @@
 ---
 title: "Hardwarchy"
-description: "Modular hardware monitor for the Omarchy bar with configurable metrics, alerts and display modes."
+description: "Build a compact Omarchy hardware read-out. Choose the CPU, GPU, memory, network, disk, and fan metrics that matter."
 link: "https://github.com/tymurbogach/hardwarchy"
 githubRepository: "tymurbogach/hardwarchy"
-githubStars: 2
+githubStars: 4
 type: "source"
 tags: ["Qt/QML", "JavaScript", "Bash"]
 year: "2026"

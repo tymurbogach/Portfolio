@@ -1,9 +1,9 @@
 ---
 title: "My Agents"
-description: "Omarchy bar panel that tracks limits, subscriptions and local token use across coding agents."
-link: "https://github.com/tymurbogach/omarchy-agents"
-githubRepository: "tymurbogach/omarchy-agents"
-githubStars: 0
+description: "Omarchy agent usage widget with extensible provider collectors"
+link: "https://github.com/tymurbogach/agents"
+githubRepository: "tymurbogach/agents"
+githubStars: 2
 type: "source"
 tags: ["Qt/QML", "Python", "SQLite"]
 year: "2026"
