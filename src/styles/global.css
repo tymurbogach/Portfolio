@@ -154,7 +154,7 @@
   --muted-foreground: rgb(12, 12, 29);
   --accent: rgb(0, 120, 96);
   --accent-foreground: rgb(255, 255, 255);
-  --border: rgb(100, 106, 132);
+  --border: rgb(70, 105, 100);
   --chart-1: rgb(255, 0, 200);
   --chart-2: rgb(144, 0, 255);
   --chart-3: rgb(0, 229, 255);
@@ -165,7 +165,7 @@
   --popover-foreground: rgb(12, 12, 29);
   --destructive: rgb(200, 45, 0);
   --destructive-foreground: rgb(255, 255, 255);
-  --input: rgb(100, 106, 132);
+  --input: rgb(70, 105, 100);
   --ring: rgb(255, 0, 200);
   --radius: 0.5rem;
   /* Sidebar */
@@ -175,7 +175,7 @@
   --sidebar-primary-foreground: rgb(255, 255, 255);
   --sidebar-accent: rgb(0, 255, 204);
   --sidebar-accent-foreground: rgb(12, 12, 29);
-  --sidebar-border: rgb(100, 106, 132);
+  --sidebar-border: rgb(70, 105, 100);
   --sidebar-ring: rgb(255, 0, 200);
   /* Fonts */
   --font-sans: Outfit, sans-serif;
@@ -749,8 +749,8 @@
   --accent-foreground: rgb(255, 255, 255);
   --destructive: rgb(153, 27, 27);
   --destructive-foreground: rgb(255, 255, 255);
-  --border: rgb(105, 103, 95);
-  --input: rgb(105, 103, 95);
+  --border: rgb(130, 95, 75);
+  --input: rgb(130, 95, 75);
   --ring: rgb(201, 100, 66);
   --chart-1: rgb(176, 87, 48);
   --chart-2: rgb(156, 135, 245);
@@ -763,7 +763,7 @@
   --sidebar-primary-foreground: rgb(251, 251, 251);
   --sidebar-accent: rgb(233, 230, 220);
   --sidebar-accent-foreground: rgb(52, 52, 52);
-  --sidebar-border: rgb(105, 103, 95);
+  --sidebar-border: rgb(130, 95, 75);
   --sidebar-ring: rgb(201, 100, 66);
   --font-sans: system-ui, -apple-system, sans-serif;
   --font-serif: ui-serif, Georgia, serif;
@@ -820,8 +820,8 @@
   --accent-foreground: rgb(0, 0, 0);
   --destructive: rgb(244, 90, 90);
   --destructive-foreground: rgb(30, 30, 28);
-  --border: rgb(110, 110, 104);
-  --input: rgb(110, 110, 104);
+  --border: rgb(150, 140, 125);
+  --input: rgb(150, 140, 125);
   --ring: rgb(217, 119, 87);
   --chart-1: rgb(217, 119, 87);
   --chart-2: rgb(156, 135, 245);
@@ -834,7 +834,7 @@
   --sidebar-primary-foreground: rgb(255, 255, 255);
   --sidebar-accent: rgb(40, 40, 38);
   --sidebar-accent-foreground: rgb(195, 192, 182);
-  --sidebar-border: rgb(110, 110, 104);
+  --sidebar-border: rgb(150, 140, 125);
   --sidebar-ring: rgb(217, 119, 87);
   --font-sans: system-ui, -apple-system, sans-serif;
   --font-serif: ui-serif, Georgia, serif;
