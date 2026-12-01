@@ -63,6 +63,8 @@ const variants = [
 
 const pairs = [
   ["background", "foreground"],
+  ["main-bg", "foreground"],
+  ["main-bg", "muted-foreground"],
   ["card", "card-foreground"],
   ["primary", "primary-foreground"],
   ["accent", "accent-foreground"],

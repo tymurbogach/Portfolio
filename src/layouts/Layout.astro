@@ -49,8 +49,8 @@ const ogImage = await getImage({ src: ogSource, width: 800, format: "webp" });
 const ogImageUrl = new URL(ogImage.src, site.url).href;
 const canonicalUrl = new URL(Astro.url.pathname, site.url).href;
 
-// Default first-paint background: bladerunner theme, dark mode (see global.css)
-const THEME_COLOR = "rgb(18, 11, 6)";
+// Default first-paint background: pure black (F05 matrix: dark modes).
+const THEME_COLOR = "#000";
 ---
 
 <!doctype html>
@@ -139,7 +139,7 @@ const THEME_COLOR = "rgb(18, 11, 6)";
 
   <!-- position:fixed en body evita el scroll nativo del documento;
        el scroll real ocurre solo dentro del panel de contenido -->
-  <body class="fixed inset-0 bg-[var(--background)] text-[var(--foreground)]">
+  <body class="fixed inset-0 bg-[var(--main-bg)] text-[var(--foreground)]">
     <!-- MOBILE — fixed header/footer.
          El header es lo único del chrome que se anima durante el scroll (el nav
          cambia de sección activa). Sin una capa propia y acotada, ese repintado
@@ -205,8 +205,8 @@ const THEME_COLOR = "rgb(18, 11, 6)";
              flex items-center justify-center"
     >
       <div
-        class="atmosphere w-full h-full relative
-               bg-[var(--background)]
+        class="w-full h-full relative
+               bg-[var(--main-bg)]
                border border-[var(--border)]
                flex items-center justify-center overflow-hidden"
       >

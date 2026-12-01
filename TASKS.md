@@ -84,7 +84,7 @@ npx astro sync && npm run dev  # verificación manual del usuario
 | F02   | Voladizo coordinado                          | Cancelada   |
 | F03   | Alinear y centrar ambas columnas             | In progress |
 | F04   | Decisión de alcance + auditoría de contraste | Completada  |
-| F05   | Main negro plano + fades realineados         | Pending     |
+| F05   | Main negro plano + fades realineados         | Completada  |
 | F06   | Sin bordes del main en móvil                 | Pending     |
 
 ### F03: Alinear y centrar ambas columnas
@@ -159,10 +159,10 @@ npx astro sync && npm run dev  # verificación manual del usuario
   - [ ] Sin `mask-image`, `filter` ni `backdrop-filter` nuevos en `.atmosphere`/`main`; fades estáticos sin animación de layout.
   - [ ] Puerta compartida verde (`check` 0 errores, `build` Complete, `format:check`).
 - Required tests: `npm run check`, `npm run build`, `npm run format:check`, `npm run themes:check`, `tests/visual/main-black.spec.ts` o protocolo manual scroll×anchos×variantes.
-- Test evidence: pendiente.
+- Test evidence: writer `check` 0/58, `build` Complete, `prettier` verde, `themes:check` 14 variantes, spec 3/3, suite visual 34/34. Orquestador: `check` 0, `build` 0, `prettier` 0, `themes:check` 14 variantes, spec 3/3 (logs `/tmp/opencode/F05-gate/`). Revisión: VERDICT OK (`/tmp/opencode/F05-revision.md`).
 - Files changed: `src/layouts/Layout.astro`, `src/styles/global.css`, `src/components/layout/ContentPanel.astro`, `scripts/check-theme-contrast.mjs` (si se extiende), `tests/visual/main-black.spec.ts` (si se crea).
 - Risks: texto oscuro-sobre-negro si negro global sin ajustar foreground; velo mal realineado; tarjetas `--card` "flotando" sin viñeta.
-- Status: Pending
+- Status: Completada
 
 ### F06: Sin bordes del main en móvil
 
@@ -186,13 +186,14 @@ npx astro sync && npm run dev  # verificación manual del usuario
 
 ## 8. Completed phases
 
-| Phase | Outcome                                    | Verification                                 | Commit           |
-| ----- | ------------------------------------------ | -------------------------------------------- | ---------------- |
-| F01   | Split verbatim, sin cambios visuales       | check 0 errores, build Complete, prettier OK | `cd429ab`        |
-| F04   | Alcance solo-oscuros + matriz 14 variantes | explora F04 + prettier OK, decisión aprobada | pendiente commit |
+| Phase | Outcome                                             | Verification                                          | Commit                                                              |
+| ----- | --------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------- |
+| F01   | Split verbatim, sin cambios visuales                | check 0 errores, build Complete, prettier OK          | `cd429ab`                                                           |
+| F04   | Alcance solo-oscuros + matriz 14 variantes          | explora F04 + prettier OK, decisión aprobada          | feat(layout): decide marco exterior negro solo en modos oscuros     |
+| F05   | Marco exterior negro en oscuros + fades a --main-bg | check/build/prettier/themes OK, spec 3/3, revisión OK | feat(layout): F05 pinta el marco exterior de negro en modos oscuros |
 
 ## 9. Recommended next action
 
-- Next phase: F05 — main negro plano + fades realineados (decisión F04 registrada).
+- Next phase: F06 — sin bordes del main en móvil (corte en 60rem).
 - Resume command: none
-- Recommended effort: medium
+- Recommended effort: low
