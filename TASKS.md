@@ -87,7 +87,7 @@ npx astro sync && npm run dev  # verificación manual del usuario
 | F04   | Decisión de alcance + auditoría de contraste | Completada  |
 | F05   | Main negro plano + fades realineados         | Completada  |
 | F06   | Sin bordes del main en móvil                 | Completada  |
-| F07   | Negro fuera (body) + interior tema liso      | Pending     |
+| F07   | Negro fuera (body) + interior tema liso      | Completada  |
 
 ### F03: Alinear y centrar ambas columnas
 
@@ -207,22 +207,23 @@ npx astro sync && npm run dev  # verificación manual del usuario
   - [ ] Sin `@utility atmosphere` ni `--atmosphere-` en `src/` (solo se admite el comentario histórico de `--sidebar-width`); un único `--main-bg #000` global o ninguna mención.
   - [ ] `themes:check` verde (pares originales); puerta compartida verde; `test:visual` completa verde.
 - Required tests: `npm run check`, `npm run build`, `npm run format:check`, `npm run themes:check`, `npm run test:visual`.
-- Test evidence: pendiente.
-- Files changed: `src/layouts/Layout.astro`, `src/styles/global.css`, `src/components/layout/ContentPanel.astro`, `scripts/check-theme-contrast.mjs`, `tests/visual/main-black.spec.ts` + snapshots `routes.spec.ts`.
+- Test evidence: writer `check` 0/58, `build` Complete, `prettier` 5/5, `themes:check` 14 variantes, vitest 37/37, spec 4/4, visual completa 35/35. Orquestador: `check` 0, `build` 0, `prettier` 0, `themes:check` 14 variantes, unitarias 37/37, visual completa 35/35 en segunda pasada (primera 34/35 por flaky de 128px en `/contact at fhd`, pasa aislado 2/2; logs `/tmp/opencode/F07-gate-orch/`). Revisión: VERDICT OK (`/tmp/opencode/F07-revision.md`).
+- Files changed: `src/layouts/Layout.astro`, `src/styles/global.css`, `src/components/layout/ContentPanel.astro`, `scripts/check-theme-contrast.mjs`, `tests/visual/main-black.spec.ts` + snapshots `routes.spec.ts` (sin cambios: delta bajo tolerancia).
 - Risks: en modos claros el exterior negro contrasta con el marco claro (es lo pedido: "oscuro lo de fuera"); `theme-color` negro en claros (aceptado, acompaña al body).
-- Status: Pending
+- Status: Completada
 
 ## 8. Completed phases
 
-| Phase | Outcome                                             | Verification                                              | Commit                                                              |
-| ----- | --------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------- |
-| F01   | Split verbatim, sin cambios visuales                | check 0 errores, build Complete, prettier OK              | `cd429ab`                                                           |
-| F04   | Alcance solo-oscuros + matriz 14 variantes          | explora F04 + prettier OK, decisión aprobada              | feat(layout): decide marco exterior negro solo en modos oscuros     |
-| F05   | Marco exterior negro en oscuros + fades a --main-bg | check/build/prettier/themes OK, spec 3/3, revisión OK     | feat(layout): F05 pinta el marco exterior de negro en modos oscuros |
-| F06   | Borde del marco solo desde 60rem + snapshots routes | check/build/prettier/themes OK, visual 35/35, revisión OK | feat(layout): F06 retira el borde del marco bajo 60rem              |
+| Phase | Outcome                                              | Verification                                                   | Commit                                                                  |
+| ----- | ---------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| F01   | Split verbatim, sin cambios visuales                 | check 0 errores, build Complete, prettier OK                   | `cd429ab`                                                               |
+| F04   | Alcance solo-oscuros + matriz 14 variantes           | explora F04 + prettier OK, decisión aprobada                   | feat(layout): decide marco exterior negro solo en modos oscuros         |
+| F05   | Marco exterior negro en oscuros + fades a --main-bg  | check/build/prettier/themes OK, spec 3/3, revisión OK          | feat(layout): F05 pinta el marco exterior de negro en modos oscuros     |
+| F06   | Borde del marco solo desde 60rem + snapshots routes  | check/build/prettier/themes OK, visual 35/35, revisión OK      | feat(layout): F06 retira el borde del marco bajo 60rem                  |
+| F07   | Body negro total + interior tema liso, fades al tema | check/build/prettier/themes/unit OK, visual 35/35, revisión OK | feat(layout): F07 deja el body negro y el interior en el color del tema |
 
 ## 9. Recommended next action
 
-- Next phase: F07 — negro fuera (body completo) + interior tema liso.
+- Next phase: ninguna (verificación del usuario en `npm run dev`: F03 + F05–F07; después push/deploy solo con visto bueno).
 - Resume command: none
-- Recommended effort: medium
+- Recommended effort: low

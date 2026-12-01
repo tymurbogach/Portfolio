@@ -49,7 +49,8 @@ const ogImage = await getImage({ src: ogSource, width: 800, format: "webp" });
 const ogImageUrl = new URL(ogImage.src, site.url).href;
 const canonicalUrl = new URL(Astro.url.pathname, site.url).href;
 
-// Default first-paint background: pure black (F05 matrix: dark modes).
+// F07: el negro va fuera, en el body completo (las 14 variantes).
+// El interior (marco + contenido) usa el --background de tema, liso.
 const THEME_COLOR = "#000";
 ---
 
@@ -206,7 +207,7 @@ const THEME_COLOR = "#000";
     >
       <div
         class="w-full h-full relative
-               bg-[var(--main-bg)]
+               bg-[var(--background)]
                border-0 laptop:border laptop-scaled:border border-[var(--border)]
                flex items-center justify-center overflow-hidden"
       >

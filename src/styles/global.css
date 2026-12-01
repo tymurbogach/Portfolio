@@ -62,8 +62,8 @@
     var(--background)
   );
 
-  /* Fondo matriz F05: negro solo en modos oscuros (este valor por defecto);
-     los bloques claros lo redeclaran con su fondo de tema. */
+  /* F07: el negro va fuera, en el body completo (las 14 variantes);
+     este token solo lo usa el body. El interior usa --background. */
   --main-bg: rgb(0, 0, 0);
 }
 
@@ -73,7 +73,6 @@
 :root {
   /* Core palette */
   --background: rgb(12, 12, 29);
-  --main-bg: rgb(0, 0, 0);
   --foreground: rgb(236, 239, 244);
   --card: rgb(30, 30, 63);
   --primary: rgb(255, 0, 200);
@@ -141,7 +140,6 @@
    ═══════════════════════════════════════════════════ */
 .dark {
   --background: rgb(248, 249, 250);
-  --main-bg: rgb(248, 249, 250);
   --foreground: rgb(12, 12, 29);
   --card: rgb(255, 255, 255);
   --primary: rgb(214, 0, 168);
@@ -203,7 +201,6 @@
    ═══════════════════════════════════════════════════ */
 [data-theme="void"] {
   --background: rgb(248, 250, 255);
-  --main-bg: rgb(248, 250, 255);
   --foreground: rgb(8, 12, 28);
   --card: rgb(255, 255, 255);
   --card-foreground: rgb(8, 12, 28);
@@ -268,7 +265,6 @@
    ═══════════════════════════════════════════════════ */
 [data-theme="void"].dark {
   --background: rgb(6, 8, 16);
-  --main-bg: rgb(0, 0, 0);
   --foreground: rgb(212, 222, 238);
   --card: rgb(11, 14, 26);
   --card-foreground: rgb(212, 222, 238);
@@ -334,7 +330,6 @@
    ═══════════════════════════════════════════════════ */
 [data-theme="matrix"] {
   --background: rgb(236, 255, 236);
-  --main-bg: rgb(236, 255, 236);
   --foreground: rgb(0, 40, 0);
   --card: rgb(218, 248, 218);
   --card-foreground: rgb(0, 40, 0);
@@ -398,7 +393,6 @@
    ═══════════════════════════════════════════════════ */
 [data-theme="matrix"].dark {
   --background: rgb(1, 8, 1);
-  --main-bg: rgb(0, 0, 0);
   --foreground: rgb(0, 255, 65);
   --card: rgb(5, 20, 5);
   --card-foreground: rgb(0, 255, 65);
@@ -462,7 +456,6 @@
    ═══════════════════════════════════════════════════ */
 [data-theme="bubblegum"] {
   --background: rgb(246, 230, 238);
-  --main-bg: rgb(246, 230, 238);
   --foreground: rgb(28, 18, 24);
   --card: rgb(253, 237, 201);
   --primary: rgb(173, 66, 128);
@@ -530,7 +523,6 @@
    ═══════════════════════════════════════════════════ */
 [data-theme="bubblegum"].dark {
   --background: rgb(18, 36, 46);
-  --main-bg: rgb(0, 0, 0);
   --foreground: rgb(225, 230, 235);
   --card: rgb(28, 46, 56);
   --primary: rgb(251, 226, 167);
@@ -598,7 +590,6 @@
    ═══════════════════════════════════════════════════ */
 [data-theme="doom"] {
   --background: rgb(204, 204, 204);
-  --main-bg: rgb(204, 204, 204);
   --foreground: rgb(31, 31, 31);
   --card: rgb(176, 176, 176);
   --primary: rgb(171, 26, 26);
@@ -661,7 +652,6 @@
    ═══════════════════════════════════════════════════ */
 [data-theme="doom"].dark {
   --background: rgb(26, 26, 26);
-  --main-bg: rgb(0, 0, 0);
   --foreground: rgb(224, 224, 224);
   --card: rgb(42, 42, 42);
   --primary: rgb(231, 73, 69);
@@ -724,7 +714,6 @@
    ═══════════════════════════════════════════════════ */
 [data-theme="claude"] {
   --background: rgb(250, 249, 245);
-  --main-bg: rgb(250, 249, 245);
   --foreground: rgb(61, 57, 41);
   --card: rgb(244, 243, 238);
   --card-foreground: rgb(20, 20, 19);
@@ -788,7 +777,6 @@
    ═══════════════════════════════════════════════════ */
 [data-theme="claude"].dark {
   --background: rgb(30, 30, 28);
-  --main-bg: rgb(0, 0, 0);
   --foreground: rgb(220, 218, 208);
   --card: rgb(40, 40, 38);
   --card-foreground: rgb(250, 249, 245);
@@ -854,7 +842,6 @@
    ═══════════════════════════════════════════════════ */
 [data-theme="bladerunner"] {
   --background: rgb(236, 230, 218);
-  --main-bg: rgb(236, 230, 218);
   --foreground: rgb(14, 10, 28);
   --card: rgb(246, 241, 231);
   --card-foreground: rgb(14, 10, 28);
@@ -922,7 +909,6 @@
    ═══════════════════════════════════════════════════ */
 [data-theme="bladerunner"].dark {
   --background: rgb(18, 11, 6);
-  --main-bg: rgb(0, 0, 0);
   --foreground: rgb(218, 206, 182);
   --card: rgb(28, 18, 10);
   --card-foreground: rgb(218, 206, 182);

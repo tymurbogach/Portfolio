@@ -13,15 +13,16 @@ const THEMES = [
 type Theme = (typeof THEMES)[number];
 type Mode = "dark" | "light";
 
-/** F05 matrix: black in dark modes, theme background in light modes (F04). */
-const MAIN_BG: Record<Theme, Record<Mode, string>> = {
-  cyberpunk: { dark: "rgb(0, 0, 0)", light: "rgb(248, 249, 250)" },
-  void: { light: "rgb(248, 250, 255)", dark: "rgb(0, 0, 0)" },
-  matrix: { light: "rgb(236, 255, 236)", dark: "rgb(0, 0, 0)" },
-  bubblegum: { light: "rgb(246, 230, 238)", dark: "rgb(0, 0, 0)" },
-  doom: { light: "rgb(204, 204, 204)", dark: "rgb(0, 0, 0)" },
-  claude: { light: "rgb(250, 249, 245)", dark: "rgb(0, 0, 0)" },
-  bladerunner: { light: "rgb(236, 230, 218)", dark: "rgb(0, 0, 0)" },
+/** F07: body negro siempre; marco e interior con el background de tema. */
+const BODY_BG = "rgb(0, 0, 0)";
+const FRAME_BG: Record<Theme, Record<Mode, string>> = {
+  cyberpunk: { dark: "rgb(12, 12, 29)", light: "rgb(248, 249, 250)" },
+  void: { light: "rgb(248, 250, 255)", dark: "rgb(6, 8, 16)" },
+  matrix: { light: "rgb(236, 255, 236)", dark: "rgb(1, 8, 1)" },
+  bubblegum: { light: "rgb(246, 230, 238)", dark: "rgb(18, 36, 46)" },
+  doom: { light: "rgb(204, 204, 204)", dark: "rgb(26, 26, 26)" },
+  claude: { light: "rgb(250, 249, 245)", dark: "rgb(30, 30, 28)" },
+  bladerunner: { light: "rgb(236, 230, 218)", dark: "rgb(18, 11, 6)" },
 };
 
 const MODES: Mode[] = ["dark", "light"];
@@ -78,9 +79,7 @@ test.beforeEach(async ({ page }) => {
   await page.route(/umami|analytics/, (route) => route.abort());
 });
 
-test("frame and body match the F04 matrix with readable text", async ({
-  page,
-}) => {
+test("body is black, frame matches the theme background", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
 
   for (const width of WIDTHS) {
@@ -104,17 +103,17 @@ test("frame and body match the F04 matrix with readable text", async ({
             bodyText: getComputedStyle(document.body).color,
           };
         });
-        const expected = MAIN_BG[theme][mode];
+        const expected = FRAME_BG[theme][mode];
         const label = `${theme} ${mode} at ${width}px`;
+        expect(measured.bodyBg, `${label}: body bg`).toBe(BODY_BG);
         expect(measured.frameBg, `${label}: frame bg`).toBe(expected);
-        expect(measured.bodyBg, `${label}: body bg`).toBe(expected);
-        // No radials or vignette remain on the frame.
+        // Interior liso: sin radiales ni viñeta.
         expect(measured.frameImage, `${label}: background-image`).toBe("none");
         expect(measured.frameShadow, `${label}: box-shadow`).toBe("none");
         // No new masking/filter layers on the frame.
         expect(measured.frameFilter, `${label}: filter`).toBe("none");
         expect(measured.frameMask, `${label}: mask-image`).toBe("none");
-        // F04 contrast holds on the real page.
+        // Theme text stays readable on the theme background.
         expect(
           contrast(measured.frameBg, measured.bodyText),
           `${label}: text contrast`,
@@ -124,7 +123,7 @@ test("frame and body match the F04 matrix with readable text", async ({
   }
 });
 
-test("scroll fades keep size and fade from the matrix background", async ({
+test("scroll fades keep size and fade from the theme background", async ({
   page,
 }) => {
   for (const route of ["/", "/resume"]) {
@@ -136,7 +135,7 @@ test("scroll fades keep size and fade from the matrix background", async ({
       for (const theme of THEMES) {
         for (const mode of MODES) {
           await applyVariant(page, theme, mode);
-          const expected = MAIN_BG[theme][mode];
+          const expected = FRAME_BG[theme][mode];
           for (const position of ["top", "middle", "bottom"] as const) {
             const fades = await page.evaluate((where) => {
               const scroller =
@@ -163,7 +162,7 @@ test("scroll fades keep size and fade from the matrix background", async ({
             }, position);
             expect(fades, `${route} fades exist`).toHaveLength(2);
             const label = `${route} ${theme} ${mode} ${width}px ${position}`;
-            // Gradient origin (color-stop) matches the matrix background.
+            // Gradient origin (color-stop) matches the theme background.
             for (const fade of fades) {
               expect(fade.image, `${label}: fade origin`).toContain(expected);
             }
@@ -183,7 +182,7 @@ test("scroll fades keep size and fade from the matrix background", async ({
   }
 });
 
-test("privacy frame matches the matrix without fades", async ({ page }) => {
+test("privacy frame matches the theme without fades", async ({ page }) => {
   await page.goto("/privacy", { waitUntil: "networkidle" });
   expect(page.locator("#content-scroll")).toHaveCount(0);
 
@@ -205,10 +204,10 @@ test("privacy frame matches the matrix without fades", async ({ page }) => {
             bodyBg: getComputedStyle(document.body).backgroundColor,
           };
         });
-        const expected = MAIN_BG[theme][mode];
+        const expected = FRAME_BG[theme][mode];
         const label = `privacy ${theme} ${mode} at ${width}px`;
+        expect(measured.bodyBg, `${label}: body bg`).toBe(BODY_BG);
         expect(measured.frameBg, `${label}: frame bg`).toBe(expected);
-        expect(measured.bodyBg, `${label}: body bg`).toBe(expected);
         expect(measured.frameImage, `${label}: background-image`).toBe("none");
         expect(measured.frameShadow, `${label}: box-shadow`).toBe("none");
         // F06: non-dual padding keeps content off the frame edge with no
