@@ -91,7 +91,7 @@ npx astro sync && npm run dev  # verificación manual del usuario
 | F06   | Sin bordes del main en móvil                 | Completada             |
 | F07   | Negro fuera (body) + interior tema liso      | Completada             |
 | F08   | Raya superior del footer en móvil            | Completada             |
-| F09   | Títulos `Nombre                              | Página` en las 6 rutas | Pending |
+| F09   | Títulos `Nombre                              | Página` en las 6 rutas | Completada |
 
 ### F03: Alinear y centrar ambas columnas
 
@@ -239,17 +239,17 @@ npx astro sync && npm run dev  # verificación manual del usuario
 
 - Objective: las pestañas pasan de `Home — Tymur Bogach` a `Tymur Bogach | Home` (marca primero, `|` inequívoco). `og:title` y `twitter:title` heredan `pageTitle`, así que un solo cambio lo cubre todo.
 - Tasks:
-  - [ ] Cambiar `pageTitle` en `src/layouts/Layout.astro:46` a `` `${site.name} | ${title}` ``.
-  - [ ] Verificar las 6 rutas (`/`, `/about`, `/resume`, `/projects`, `/contact`, `/privacy`) por contenido servido: `<title>`, `og:title` y `twitter:title`.
+  - [x] Cambiar `pageTitle` en `src/layouts/Layout.astro:46` a `` `${site.name} | ${title}` ``.
+  - [x] Verificar las 6 rutas (`/`, `/about`, `/resume`, `/projects`, `/contact`, `/privacy`) por contenido servido: `<title>`, `og:title` y `twitter:title`.
 - Dependencies: ninguna.
 - Acceptance criteria:
-  - [ ] Las 6 rutas sirven `Tymur Bogach | {Home, About, Resume, Projects, Contact, Privacy Policy}` en `<title>`, `og:title` y `twitter:title`.
-  - [ ] Puerta compartida verde. Sin cambios visuales (el `<title>` no sale en capturas; no requiere regenerar snapshots).
+  - [x] Las 6 rutas sirven `Tymur Bogach | {Home, About, Resume, Projects, Contact, Privacy Policy}` en `<title>`, `og:title` y `twitter:title`.
+  - [x] Puerta compartida verde. Sin cambios visuales (el `<title>` no sale en capturas; no requiere regenerar snapshots).
 - Required tests: `npm run check`, `npm run build`, `npx prettier --check` en archivos tocados + verificación de títulos por contenido.
-- Test evidence: pendiente.
+- Test evidence: writer + orquestador `check` 0, `build` Complete, `prettier` verde, 6 rutas × 3 tags verificados por contenido servido (18/18). Revisión: VERDICT OK (`/tmp/opencode/F09-revision.md`).
 - Files changed: `src/layouts/Layout.astro`.
 - Risks: ninguno; cambio de una línea con triple verificación (title + og + twitter).
-- Status: Pending
+- Status: Completada
 
 ## 8. Completed phases
 
@@ -261,9 +261,10 @@ npx astro sync && npm run dev  # verificación manual del usuario
 | F06   | Borde del marco solo desde 60rem + snapshots routes  | check/build/prettier/themes OK, visual 35/35, revisión OK      | feat(layout): F06 retira el borde del marco bajo 60rem                  |
 | F07   | Body negro total + interior tema liso, fades al tema | check/build/prettier/themes/unit OK, visual 35/35, revisión OK | feat(layout): F07 deja el body negro y el interior en el color del tema |
 | F08   | Raya superior 1px del footer solo en móvil           | check/build/prettier OK, visual 36/36, revisión OK             | feat(layout): F08 devuelve la raya superior al footer en móvil          |
+| F09   | Títulos `Nombre                                      | Página` en las 6 rutas                                         | check/build/prettier OK, 18/18 tags, revisión OK                        | feat(layout): F09 titula las pestañas como Nombre \| Página |
 
 ## 9. Recommended next action
 
-- Next phase: F09 — títulos `Nombre | Página`; después reanudar puertas de deploy + push + deploy.
+- Next phase: ninguna (reanudar puertas de deploy + push + deploy).
 - Resume command: none
 - Recommended effort: low

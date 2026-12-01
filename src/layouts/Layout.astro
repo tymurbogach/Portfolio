@@ -43,7 +43,7 @@ const defaultDescription = site.pageDescriptions[pathKey] ?? site.description;
 
 const { title, dual = false, description = defaultDescription } = Astro.props;
 
-const pageTitle = `${title} — ${site.name}`;
+const pageTitle = `${site.name} | ${title}`;
 // Optimized at build time — the 1 MB source PNG never ships.
 const ogImage = await getImage({ src: ogSource, width: 800, format: "webp" });
 const ogImageUrl = new URL(ogImage.src, site.url).href;
