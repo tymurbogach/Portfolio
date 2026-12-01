@@ -4,33 +4,38 @@
 
 ## 1. Objective
 
-- Separar `DualMain` en dos componentes independientes (`Sidebar` izquierda y `ContentPanel` derecha) sin ningún cambio visual ni de comportamiento.
-- Todo sigue igual que antes: mismo markup renderizado, mismas clases, mismos tokens, mismo chrome fijo en `Layout`, mismos contratos `sectionNav`.
+- Separar `DualMain` en dos componentes independientes (`Sidebar` izquierda y `ContentPanel` derecha) sin ningún cambio visual ni de comportamiento (F01–F03, contexto heredado).
+- Nuevo pedido del usuario:
+  1. que el color main sea negro;
+  2. eliminar la degradación de color del dual layout pero mantener el fade que debilita el texto al borde al hacer scroll;
+  3. eliminar en móvil los bordes del main; la separación la dan la navbar arriba y el social abajo.
 
 ## 2. Current state
 
-- What works: `Sidebar` y `ContentPanel` son componentes separados. F03 coordina ahora la divisoria con los bloques fijos y centra ambos contenidos en sus columnas.
-- Historia: F01-grid (`6b6161d`) y el intento de voladizo F02 cambiaron la geometría (grid, tokens, overflow, centrado 68ch). El usuario lo rechazó con captura: no era lo pedido. Se revirtió `src/` al original y se rehízo como split verbatim.
-- Git branch: `master`, por delante de `origin/master` (commits locales sin push).
-- Last review: segunda revisión de F02 bloqueó por `overflow-x:visible + overflow-y:hidden` (computa a `auto`). F02 cancelado a petición del usuario: todo igual que antes.
-- Existing local changes: F03 alineación y prueba visual automatizada; commit, push y deploy solicitados.
-- Required test capabilities: `npm run check`, `npm run build`, `npm run format:check`, `npm run test:visual`. Verificación visual final del usuario en `npm run dev`.
+- What works: `Sidebar` y `ContentPanel` son componentes separados. F03 coordinó la divisoria y el centrado; Playwright 31/31 según evidencia previa.
+- Historia: F01-grid (`6b6161d`) y el intento de voladizo F02 cambiaron la geometría; el usuario lo rechazó y se revirtió `src/` al original como split verbatim. F02 cancelada.
+- Git branch: `master`, limpio (`git status --short` vacío), base `a037e36`. Últimos commits de marca (`a037e36`, `4bd0eea`, `996ddf8`); sin cambios locales pendientes.
+- Last review: debate del plan nuevo (ciego + R1 + R2) con `critica`. R2: 11 findings R1 cerrados, sin bloqueantes ni mayores nuevos; 5 minors nuevos incorporados al plan.
+- Existing local changes: ninguna.
+- Required test capabilities: `npm run check`, `npm run build`, `npm run format:check`, `npm run test`, `npm run themes:check`, `npm run test:visual`. Verificación visual final del usuario en `npm run dev`.
+- Model family limits: una sola familia de modelos disponible; se usaron sesiones frescas separadas para `explora` y `critica`.
 
 ## 3. Architecture and technology
 
-- Languages and frameworks: Astro 7, TypeScript estricto, Tailwind v4, `@astrojs/node` standalone.
-- Relevant structure (sin cambios respecto al original):
-  - `src/layouts/Layout.astro`: chrome fijo (`NameCard`, `NavBar`, `SocialLinks`, chat), marco `.atmosphere`, delega a `DualMain` cuando `dual=true`.
-  - `src/layouts/DualMain.astro`: composición; el markup vive en `Sidebar` y `ContentPanel`.
-  - `src/components/layout/Sidebar.astro` (nuevo): celda izquierda original con `ProfilePanel`, clases y `width: var(--sidebar-width)` intactos.
-  - `src/components/layout/ContentPanel.astro` (nuevo): panel derecho original (`pageLabel`, `#content-scroll`, fades), `id`/clases/jerarquía intactos.
-  - `--sidebar-width` se calcula desde `--nav-width`, `--fixed-offset` y el inset real del marco. No se dibuja una barra entre paneles. `ContentPanel` centra su encabezado y scroller con el mismo ancho máximo.
-  - `src/scripts/sectionNav.ts`: sin cambios; contrato preservado por construcción.
+- Languages and frameworks: Astro 7, TypeScript estricto, Tailwind CSS v4, `@astrojs/node` standalone.
+- Relevant structure:
+  - `src/layouts/Layout.astro:142` `body` con `bg-[var(--background)]`; `main.main-layout:200-206` fijo con huecos `top/bottom` en móvil y `laptop:inset-0 laptop-scaled:inset-0` en desktop; `div.atmosphere:207-212` con `bg-[var(--background)]` + `border border-[var(--border)]`.
+  - Utility `atmosphere` (`src/styles/global.css:1219-1228`): dos `radial-gradient` + `box-shadow inset` viñeta; vars `--atmosphere-*` en `global.css:66-68`. Único consumidor: `Layout.astro:208`. Es la "degradación de color" a eliminar.
+  - Fades de scroll (`src/components/layout/ContentPanel.astro:26-35`): dos `div` con `bg-linear-to-b/t from-[var(--background)]`; mecanismo aparte del anterior, a conservar realineado al fondo matriz. Rama no-dual (`Layout.astro:218-224`, p. ej. `privacy.astro`) no monta `ContentPanel` ni fades.
+  - Bordes móvil: `border` del `div.atmosphere` + `nav-panel` del chrome (`global.css:1347-1365`, `1040-1048`). Breakpoints `mobile 30rem / tablet 48rem / laptop 80rem` (`global.css:11-16`) más `laptop-scaled 60–79.9375rem` (`global.css:6`). El corte del borde es 60rem (aplica `laptop:` o `laptop-scaled:`), no 80rem.
+  - Temas: 7 temas × 2 modos en `src/lib/themes.ts`; cyberpunk invierte la convención (`:root` oscuro). `AGENTS.md` exige variables de tema; fijar `#000` literal necesita excepción justificada o token (p. ej. `--main-bg`).
+  - Grano `body::after` (`global.css:1116-1124`), `meta theme-color` (`Layout.astro:52-53`, hoy `rgb(18,11,6)`), fórmula `--sidebar-width` con `-1px` global (`global.css:36-38`).
 - Important dependencies: ninguna nueva.
 
 ## 4. Required rules
 
 - Follow repository instructions in `AGENTS.md`.
+- Only the orchestrator edits this file. Workers report through report files.
 - Execution modes create one commit per verified phase.
 - Remote operations require an explicit user request. No push, PR ni deploy.
 - Do not commit failing required tests.
@@ -41,47 +46,46 @@
 npm run check        # typecheck Astro (puerta compartida)
 npm run build        # build estático (puerta compartida)
 npm run format:check # formato Prettier (puerta compartida)
+npm run test         # suite unitaria (delivery)
+npm run themes:check # contraste de temas incl. scripts/check-theme-contrast.mjs (delivery + F05 explícito)
+npm run test:visual  # Playwright visual (delivery + F05/F06)
 npx astro sync && npm run dev  # verificación manual del usuario
 ```
 
-- Shared phase gate: `npm run check` + `npm run build` + `npm run format:check` en archivos tocados.
-- Delivery gate: puerta compartida + `npm run test:visual`.
+- Shared phase gate: `npm run check` + `npm run build` + `format:check` en archivos tocados.
+- Delivery gate: puerta compartida + `test` + `themes:check` + `test:visual`.
 - Entorno esperado: Arch Linux, Node del repo, `~/Projects/portfolio`.
+- Banda muerta preexistente 79.9375–80rem (`global.css:6` vs breakpoint `80rem`): no medir nunca a 1279–1280px exactos.
 
-## 6. Phase plan
+## 6. Plan debate
 
-| Phase | Title                                 | Status      |
-| ----- | ------------------------------------- | ----------- |
-| F01   | Split verbatim Sidebar + ContentPanel | Completada  |
-| F02   | Voladizo coordinado                   | Cancelada   |
-| F03   | Alinear y centrar ambas columnas      | In progress |
+- Rounds: ciego + R1 + R2; stop porque R2 no añade bloqueantes ni mayores nuevos.
+- Changes adopted:
+  - R1/B1: aceptación F05 condicional a la matriz F04 (14 variantes), fades al fondo matriz.
+  - R1/B2: corte del borde en 60rem (`laptop:`+`laptop-scaled:`); anchos 390/768/1024/1440.
+  - R1/M1: `themes:check` explícito en F05 (extender script o alternativa manual declarada).
+  - R1/M2: F04 exige ≥4.5:1 para todo texto de lectura; 3:1 solo display grande/no-textual.
+  - R1/M3: vía única (quitar clase + borrar utility y vars) con grep acotado en aceptación.
+  - R1/M4: spec `tests/visual/main-black.spec.ts` o protocolo scroll×anchos×variantes; un commit por fase.
+  - R1/M5 + R2/n1/n5: tareas condicionales body/grano/theme-color con mecanismo nombrado en F05.
+  - R1/m1 + R2/n4: rutas nombradas (fades en home+resume `dual=true`; fondo no-dual en privacy).
+  - R1/m2: `-1px` global; verificación `--sidebar-width` en 3 bandas ≤1px.
+  - R1/m3: F04 con `prettier --check TASKS.md`.
+  - R1/m4: guardarraíl anti-jank en F05.
+  - R2/n2: grep acotado a `class=.*atmosphere`, `@utility atmosphere`, `--atmosphere-` (se admiten comentarios y `TASKS.md`).
+  - R2/n3: muestreo en fila exterior del fade ±2 o aserción del color-stop origen.
+- Open decisions for the user: F04 debe fijar negro global vs solo-modos-oscuros (bloquea F05/F06); validar matriz fondo+foreground 7×2 antes de implementar.
 
-### F01: Split verbatim Sidebar + ContentPanel
+## 7. Phase plan
 
-- Objective: dos componentes independientes con HTML renderizado idéntico al original.
-- Tasks:
-  - [x] `Sidebar.astro`: celda izquierda original verbatim.
-  - [x] `ContentPanel.astro`: panel derecho original verbatim (`pageLabel`, `#content-scroll`, fades).
-  - [x] `DualMain.astro`: solo composición, flex original intacto.
-  - [x] `Layout.astro`, `NameCard`, `SocialLinks`, `global.css`: sin cambios.
-  - [x] Puerta compartida en verde.
-- Dependencies: ninguna.
-- Acceptance criteria:
-  - [x] El HTML renderizado es el mismo que antes del split (solo cambian fronteras de componente).
-  - [x] `npm run check` 0 errores, `npm run build` Complete, `prettier --check` OK en los 3 archivos.
-  - [x] `grep id="content-scroll"`: un solo resultado.
-- Required tests:
-  - `npm run check`
-  - `npm run build`
-  - `npx prettier --check` en archivos tocados
-- Test evidence: lead `check` 49 archivos 0 errores, `build` Complete, `prettier` OK tras normalizar `ContentPanel`.
-- Files changed: `src/layouts/DualMain.astro`, `src/components/layout/Sidebar.astro` (nuevo), `src/components/layout/ContentPanel.astro` (nuevo).
-- Risks: ninguno; cambio solo organizativo.
-- Status: Completada
-
-### F02: Voladizo coordinado
-
-- Status: Cancelada a petición del usuario. El intento de voladizo se retiró; no queda stash.
+| Phase | Title                                        | Status      |
+| ----- | -------------------------------------------- | ----------- |
+| F01   | Split verbatim Sidebar + ContentPanel        | Completada  |
+| F02   | Voladizo coordinado                          | Cancelada   |
+| F03   | Alinear y centrar ambas columnas             | In progress |
+| F04   | Decisión de alcance + auditoría de contraste | Pending     |
+| F05   | Main negro plano + fades realineados         | Pending     |
+| F06   | Sin bordes del main en móvil                 | Pending     |
 
 ### F03: Alinear y centrar ambas columnas
 
@@ -91,30 +95,97 @@ npx astro sync && npm run dev  # verificación manual del usuario
   - [x] Mantener el límite entre columnas sin barra visible.
   - [x] Centrar encabezado y scroller de `ContentPanel` con un ancho máximo compartido.
   - [x] Centrar `ProfilePanel` en la columna y limitar la altura de la foto en viewports bajos.
-  - [x] Añadir Playwright para medir alineación, centrado, overflow y separación de las tarjetas fijas en varios anchos/altos.
+  - [x] Añadir Playwright para medir alineación, centrado, overflow y separación en varios anchos/altos.
   - [x] Ejecutar `check`, `build` y la suite visual.
 - Dependencies: F01.
 - Acceptance criteria:
-  - [x] Bordes derechos de `NameCard` y `SocialLinks` coinciden con el límite invisible entre columnas con tolerancia de 1px.
+  - [x] Bordes derechos de `NameCard` y `SocialLinks` coinciden con el límite invisible entre columnas (1px).
   - [x] No se dibuja una barra vertical entre columnas.
-  - [x] Foto izquierda y contenido derecho se centran en sus columnas con tolerancia de 1px.
-  - [x] La foto y los detalles del perfil no quedan bajo `NameCard` ni `SocialLinks` a 1024x700, 1280x720 y 2000x1000.
+  - [x] Foto izquierda y contenido derecho se centran en sus columnas (1px).
+  - [x] La foto y los detalles no quedan bajo `NameCard` ni `SocialLinks` a 1024x700, 1280x720 y 2000x1000.
   - [x] No hay overflow horizontal en los viewports medidos.
   - [ ] El usuario confirma que el resultado coincide con la imagen de referencia.
 - Required tests: `npm run check`, `npm run build`, `npm run test:visual`, `npx prettier --check` en archivos tocados.
-- Test evidence: `check` 49 archivos / 0 errores; build Complete; Playwright 31/31; Prettier dirigido OK. `format:check` global sigue marcando `src/pages/privacy.astro` preexistente.
+- Test evidence: `check` 49 archivos / 0 errores; build Complete; Playwright 31/31; Prettier dirigido OK. `format:check` global marcaba `src/pages/privacy.astro` preexistente.
 - Files changed: `AGENTS.md`, `src/styles/global.css`, `src/components/layout/Sidebar.astro`, `src/components/layout/ContentPanel.astro`, `src/components/sections/ProfilePanel.astro`, `tests/visual/layout-alignment.spec.ts`, snapshots desktop de `tests/visual/routes.spec.ts`.
-- Risks: la medida usa el borde de 1px de `.atmosphere`; si cambia su grosor, actualizar la fórmula compartida de `--sidebar-width`.
-- Status: Implemented; el usuario solicita commit, push y deploy. Confirmación visual manual pendiente.
+- Risks: la medida usa el borde de 1px de `.atmosphere`; F06 la revisa en 3 bandas.
+- Status: In progress (confirmación visual manual pendiente).
 
-## 7. Completed phases
+### F04: Decisión de alcance + auditoría de contraste
+
+- Objective: cerrar ambigüedades bloqueantes en una subsección del plan: valor exacto del "negro", matriz 7 temas × 2 modos con fondo+foreground del main, y decisiones body/grano/theme-color/tokens/vars.
+- Tasks:
+  - [ ] Auditoría de contraste y matriz 14 variantes (fondo+foreground del main por variante).
+  - [ ] Decidir negro global vs solo-modos-oscuros (+ token claro coherente si aplica).
+  - [ ] Decidir body-vs-atmosphere (body == fondo matriz a todos los anchos, o negro solo móvil con mecanismo nombrado, o letterbox aceptado con captura).
+  - [ ] Decidir grano (`body::after`), `theme-color`, qué tokens NO cambian y destino de `--atmosphere-*`.
+  - [ ] Exigir ≥4.5:1 para todo texto de lectura (cuerpo, muted, faint); 3:1 solo display grande/no-textual documentado.
+- Dependencies: ninguna. Bloquea F05/F06.
+- Acceptance criteria:
+  - [ ] Valor exacto del negro fijado (literal vs `var(--main-bg)` por tema) con justificación ante `AGENTS.md`.
+  - [ ] Tabla 14 variantes con fondo+foreground y ratios calculados o medidos.
+  - [ ] Decisiones explícitas body/grano/theme-color/tokens/vars huérfanas.
+  - [ ] F05/F06 no se implementan sin esta decisión aprobada por el usuario.
+- Required tests: `npx prettier --check TASKS.md` + revisión del usuario de la matriz.
+- Test evidence: pendiente.
+- Files changed: `TASKS.md`.
+- Risks: el usuario puede rechazar texto claro forzado en temas claros; entonces el negro global es inviable y el alcance cae a solo-modos-oscuros.
+- Status: Pending
+
+### F05: Main negro plano + retirar degradado, realinear fades
+
+- Objective: main con fondo de la matriz F04 (negro donde la matriz diga negro), sin radiales ni viñeta; fades de scroll conservan tamaño/posición y funden al fondo matriz.
+- Tasks:
+  - [ ] Quitar clase `atmosphere` del div (`Layout.astro:208`) Y borrar utility (`global.css:1219-1228`) + 3 vars (`65-68`) si quedan sin consumidor.
+  - [ ] Fijar bg al valor matriz (token o excepción justificada a `AGENTS.md`).
+  - [ ] Realinear `from-[var(--background)]` de `ContentPanel.astro:26-35` al fondo matriz.
+  - [ ] Aplicar decisión F04 al `body` (`Layout.astro:142`) con mecanismo nombrado (media query o variante `max-*`; en ≥60rem el body queda oculto tras `inset-0`, así que fondo único también vale).
+  - [ ] Aplicar decisiones F04 de grano y `theme-color` (o registrar "sin cambios").
+  - [ ] Extender `scripts/check-theme-contrast.mjs:64-76` con pares main-bg/foreground (+faint/muted) o declarar verificación manual alternativa.
+  - [ ] Verificar fondo no-dual en `privacy.astro` (sin fades, solo bg).
+- Dependencies: F04.
+- Acceptance criteria:
+  - [ ] Computado bg `.atmosphere` == matriz F04 por variante en 390/768/1024/1440.
+  - [ ] Donde matriz = negro: `background-image` none, viñeta inset none.
+  - [ ] Fades en home + resume (ambas `dual=true`, scroll arriba/mitad/abajo) conservan tamaño (`h-6/laptop:h-12`, `h-8`) con origen == fondo matriz; fila exterior ±2 o color-stop origen == fondo matriz; sin franja de tema.
+  - [ ] Cero resultados para `class=.*atmosphere`, `@utility atmosphere`, `--atmosphere-` en `src/` (se admiten comentarios y `TASKS.md`).
+  - [ ] Contrastes F04 cumplidos en página real; `themes:check` explícito en verde.
+  - [ ] Sin `mask-image`, `filter` ni `backdrop-filter` nuevos en `.atmosphere`/`main`; fades estáticos sin animación de layout.
+  - [ ] Puerta compartida verde (`check` 0 errores, `build` Complete, `format:check`).
+- Required tests: `npm run check`, `npm run build`, `npm run format:check`, `npm run themes:check`, `tests/visual/main-black.spec.ts` o protocolo manual scroll×anchos×variantes.
+- Test evidence: pendiente.
+- Files changed: `src/layouts/Layout.astro`, `src/styles/global.css`, `src/components/layout/ContentPanel.astro`, `scripts/check-theme-contrast.mjs` (si se extiende), `tests/visual/main-black.spec.ts` (si se crea).
+- Risks: texto oscuro-sobre-negro si negro global sin ajustar foreground; velo mal realineado; tarjetas `--card` "flotando" sin viñeta.
+- Status: Pending
+
+### F06: Sin bordes del main en móvil
+
+- Objective: bajo 60rem el marco no dibuja borde; la separación la dan header/nav arriba y footer/social abajo. En ≥60rem conserva el marco con borde.
+- Tasks:
+  - [ ] Condicionar `border` del `div.atmosphere` (`Layout.astro:210`) a `laptop:` + `laptop-scaled:` (cero por defecto).
+  - [ ] Verificar huecos `top/bottom` del `main` (`Layout.astro:200-206`); no tocar `nav-panel` (`global.css:1347-1365`).
+  - [ ] Confirmar padding rama no-dual (`Layout.astro:218-224`) sin filo de fondo distinto.
+  - [ ] Verificar fórmula `--sidebar-width` (`global.css:36-38`, `-1px` global) en 3 bandas (<60, 60–80, ≥80); desalineación ≤1px.
+- Dependencies: F04 (matriz de fondo). Coordina con F03.
+- Acceptance criteria:
+  - [ ] Computado `border-width` `.atmosphere` == 0 en <60rem y == 1px en ≥60rem (medir 390/768/1024/1440).
+  - [ ] Sin overflow horizontal ni salto de layout >1px en esos anchos.
+  - [ ] Header/nav y footer/social conservan su separación (`nav-panel` intacto; capturas antes/después).
+  - [ ] Puerta compartida + `test:visual` en verde.
+- Required tests: `npm run check`, `npm run build`, `npm run format:check`, `npm run test:visual`.
+- Test evidence: pendiente.
+- Files changed: `src/layouts/Layout.astro`, `tests/visual/main-black.spec.ts` o extensión aplicable.
+- Risks: tocar `nav-panel` por error (es chrome, no main); banda `laptop-scaled` 60–80rem quedaría sin borde si el corte fuese 80rem.
+- Status: Pending
+
+## 8. Completed phases
 
 | Phase | Outcome                              | Verification                                 | Commit    |
 | ----- | ------------------------------------ | -------------------------------------------- | --------- |
 | F01   | Split verbatim, sin cambios visuales | check 0 errores, build Complete, prettier OK | `cd429ab` |
 
-## 8. Recommended next action
+## 9. Recommended next action
 
-- Next phase: F03 — confirmar apariencia en `npx astro sync && npm run dev`.
-- Resume command: none
-- Suggested effort: low
+- Next phase: F04 — cerrar matriz negro global vs solo-oscuros y decisiones body/grano/theme-color con el usuario.
+- Resume command: none (modo `plan`; `run F04` solo a petición explícita, y no implementa CSS).
+- Recommended effort: low
