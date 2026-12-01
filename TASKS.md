@@ -92,6 +92,7 @@ npx astro sync && npm run dev  # verificación manual del usuario
 | F07   | Negro fuera (body) + interior tema liso      | Completada             |
 | F08   | Raya superior del footer en móvil            | Completada             |
 | F09   | Títulos `Nombre                              | Página` en las 6 rutas | Completada |
+| F10   | Título único `Tymur Bogach` en las 6 rutas   | Pending                |
 
 ### F03: Alinear y centrar ambas columnas
 
@@ -251,6 +252,23 @@ npx astro sync && npm run dev  # verificación manual del usuario
 - Risks: ninguno; cambio de una línea con triple verificación (title + og + twitter).
 - Status: Completada
 
+### F10: Título único `Tymur Bogach` en las 6 rutas
+
+- Objective: corrección del usuario sobre F09 — las pestañas muestran solo `Tymur Bogach`, sin la página. `og:title` y `twitter:title` heredan `pageTitle`, así que el cambio sigue siendo centralizado.
+- Tasks:
+  - [ ] `pageTitle` en `src/layouts/Layout.astro` pasa a ser solo `site.name`; eliminar la prop `title` (ya sin uso) de la interfaz `Props`, de la desestructuración y de las 6 páginas (`index`, `about`, `resume`, `projects`, `contact`, `privacy`).
+  - [ ] Verificar las 6 rutas por contenido servido: `<title>`, `og:title` y `twitter:title` iguales a `Tymur Bogach`.
+- Dependencies: ninguna.
+- Acceptance criteria:
+  - [ ] Las 6 rutas sirven `Tymur Bogach` en `<title>`, `og:title` y `twitter:title`.
+  - [ ] Sin restos de la prop `title` (`grep title=` en `src/pages/` vacío) ni variable sin uso.
+  - [ ] Puerta compartida verde. Sin cambios visuales (no requiere regenerar snapshots).
+- Required tests: `npm run check`, `npm run build`, `npx prettier --check` en archivos tocados + verificación de títulos por contenido.
+- Test evidence: pendiente.
+- Files changed: `src/layouts/Layout.astro`, `src/pages/*.astro` (6 ficheros).
+- Risks: ninguno; cambio mecánico con verificación servida.
+- Status: Pending
+
 ## 8. Completed phases
 
 | Phase | Outcome                                              | Verification                                                   | Commit                                                                  |
@@ -265,6 +283,6 @@ npx astro sync && npm run dev  # verificación manual del usuario
 
 ## 9. Recommended next action
 
-- Next phase: ninguna (reanudar puertas de deploy + push + deploy).
+- Next phase: F10 — título único `Tymur Bogach`.
 - Resume command: none
 - Recommended effort: low
