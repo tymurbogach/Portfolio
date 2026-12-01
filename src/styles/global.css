@@ -148,7 +148,7 @@
   --card: rgb(255, 255, 255);
   --primary: rgb(200, 0, 158);
   --primary-foreground: rgb(255, 255, 255);
-  --secondary: rgb(240, 240, 255);
+  --secondary: rgb(190, 196, 235);
   --secondary-foreground: rgb(12, 12, 29);
   --muted: rgb(240, 240, 255);
   --muted-foreground: rgb(12, 12, 29);
@@ -741,8 +741,8 @@
   --popover-foreground: rgb(40, 38, 27);
   --primary: rgb(147, 69, 44);
   --primary-foreground: rgb(255, 255, 255);
-  --secondary: rgb(233, 230, 220);
-  --secondary-foreground: rgb(83, 81, 70);
+  --secondary: rgb(198, 188, 165);
+  --secondary-foreground: rgb(70, 68, 58);
   --muted: rgb(237, 233, 222);
   --muted-foreground: rgb(106, 105, 101);
   --accent: rgb(147, 69, 44);
