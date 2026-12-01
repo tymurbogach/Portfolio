@@ -18,6 +18,7 @@
 - Last review: debate del plan nuevo (ciego + R1 + R2) con `critica`. R2: 11 findings R1 cerrados, sin bloqueantes ni mayores nuevos; 5 minors nuevos incorporados al plan.
 - Existing local changes: F05 commitada (`dced207`); F06 con código sin commitear (borde condicionado) + reparación de snapshots en curso.
 - Corrección del usuario (2026-12-01, manda sobre F05): el negro va fuera, en el `body` completo; dentro (donde sale el dual layout y el layout en móvil) va el color de tema de antes, pero liso, sin degradado ni efecto raro. F05 pintó también el interior de negro: se corrige en F07.
+- Nuevo (2026-12-01): falta la raya superior del footer (social) que separa del main en móvil. Al retirar el borde del marco (F06), la regla `footer .nav-panel { border-top: none; }` deja al footer sin línea superior. Se corrige en F08.
 - Required test capabilities: `npm run check`, `npm run build`, `npm run format:check`, `npm run test`, `npm run themes:check`, `npm run test:visual`. Verificación visual final del usuario en `npm run dev`.
 - Model family limits: una sola familia de modelos disponible; se usaron sesiones frescas separadas para `explora` y `critica`.
 
@@ -88,6 +89,7 @@ npx astro sync && npm run dev  # verificación manual del usuario
 | F05   | Main negro plano + fades realineados         | Completada  |
 | F06   | Sin bordes del main en móvil                 | Completada  |
 | F07   | Negro fuera (body) + interior tema liso      | Completada  |
+| F08   | Raya superior del footer en móvil            | Pending     |
 
 ### F03: Alinear y centrar ambas columnas
 
@@ -212,6 +214,25 @@ npx astro sync && npm run dev  # verificación manual del usuario
 - Risks: en modos claros el exterior negro contrasta con el marco claro (es lo pedido: "oscuro lo de fuera"); `theme-color` negro en claros (aceptado, acompaña al body).
 - Status: Completada
 
+### F08: Raya superior del footer en móvil
+
+- Objective: el footer móvil (social) vuelve a mostrar su línea superior de 1px que lo separa del main sin bordes. La regla `footer .nav-panel { border-top: none; }` (`global.css`) tenía sentido cuando el marco dibujaba su borde inferior; tras F06 deja al footer sin separación.
+- Tasks:
+  - [ ] Verificar para qué apilado existe `footer .nav-panel { border-top: none; }` y `header nav.nav-panel { border-top: none; }` (máx. 29.9375rem); el footer solo monta un `nav-panel` (`Footer.astro:12` + `SocialLinks.astro:12`).
+  - [ ] Devolver el `border-top` al panel del footer en móvil sin duplicar líneas internas (el footer no apila paneles; su borde inferior queda contra el borde de pantalla).
+  - [ ] No tocar el header, `nav-panel` del chrome desktop ni el marco F06/F07.
+  - [ ] Añadir aserción conductual en `tests/visual/main-black.spec.ts` (footer: `border-top-width` 1px y color `var(--border)` en 390/768; header intacto) y regenerar snapshots mobile/tablet afectados con el comando del proyecto.
+- Dependencies: F06, F07.
+- Acceptance criteria:
+  - [ ] Computado `border-top-width` del panel del footer == 1px en <60rem, color == `var(--border)`.
+  - [ ] Sin líneas dobles: el footer monta un solo `nav-panel`; header y chrome desktop intactos.
+  - [ ] Puerta compartida verde; `test:visual` completa verde.
+- Required tests: `npm run check`, `npm run build`, `npm run format:check`, `npm run test:visual`.
+- Test evidence: pendiente.
+- Files changed: `src/styles/global.css` (y `src/components/layout/Footer.astro` solo si hace falta), `tests/visual/main-black.spec.ts` + snapshots mobile/tablet.
+- Risks: la regla anti-duplicado existe por un apilado concreto; si aparece doble línea en algún ancho, acotar por `:first-child` o por breakpoint en vez de borrarla.
+- Status: Pending
+
 ## 8. Completed phases
 
 | Phase | Outcome                                              | Verification                                                   | Commit                                                                  |
@@ -224,6 +245,6 @@ npx astro sync && npm run dev  # verificación manual del usuario
 
 ## 9. Recommended next action
 
-- Next phase: ninguna (verificación del usuario en `npm run dev`: F03 + F05–F07; después push/deploy solo con visto bueno).
+- Next phase: F08 — raya superior del footer en móvil.
 - Resume command: none
 - Recommended effort: low
