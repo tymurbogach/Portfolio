@@ -92,7 +92,7 @@ npx astro sync && npm run dev  # verificación manual del usuario
 | F07   | Negro fuera (body) + interior tema liso      | Completada             |
 | F08   | Raya superior del footer en móvil            | Completada             |
 | F09   | Títulos `Nombre                              | Página` en las 6 rutas | Completada |
-| F10   | Título único `Tymur Bogach` en las 6 rutas   | Pending                |
+| F10   | Título único `Tymur Bogach` en las 6 rutas   | Completada             |
 
 ### F03: Alinear y centrar ambas columnas
 
@@ -264,10 +264,10 @@ npx astro sync && npm run dev  # verificación manual del usuario
   - [ ] Sin restos de la prop `title` (`grep title=` en `src/pages/` vacío) ni variable sin uso.
   - [ ] Puerta compartida verde. Sin cambios visuales (no requiere regenerar snapshots).
 - Required tests: `npm run check`, `npm run build`, `npx prettier --check` en archivos tocados + verificación de títulos por contenido.
-- Test evidence: pendiente.
+- Test evidence: writer + orquestador `check` 0, `build` Complete, `prettier` 7/7, 6 rutas × 3 tags servidos como `Tymur Bogach` (18/18), grep `title=` en pages vacío. Revisión: VERDICT OK (`/tmp/opencode/F10-revision.md`).
 - Files changed: `src/layouts/Layout.astro`, `src/pages/*.astro` (6 ficheros).
 - Risks: ninguno; cambio mecánico con verificación servida.
-- Status: Pending
+- Status: Completada
 
 ## 8. Completed phases
 
@@ -280,9 +280,11 @@ npx astro sync && npm run dev  # verificación manual del usuario
 | F07   | Body negro total + interior tema liso, fades al tema | check/build/prettier/themes/unit OK, visual 35/35, revisión OK | feat(layout): F07 deja el body negro y el interior en el color del tema |
 | F08   | Raya superior 1px del footer solo en móvil           | check/build/prettier OK, visual 36/36, revisión OK             | feat(layout): F08 devuelve la raya superior al footer en móvil          |
 | F09   | Títulos `Nombre                                      | Página` en las 6 rutas                                         | check/build/prettier OK, 18/18 tags, revisión OK                        | feat(layout): F09 titula las pestañas como Nombre \| Página |
+| F10   | Título único `Tymur Bogach`, sin prop sobrante       | check/build/prettier OK, 18/18 tags, revisión OK               | feat(layout): F10 deja Tymur Bogach como único título                   |
+| F09   | Títulos `Nombre                                      | Página` en las 6 rutas                                         | check/build/prettier OK, 18/18 tags, revisión OK                        | feat(layout): F09 titula las pestañas como Nombre \| Página |
 
 ## 9. Recommended next action
 
-- Next phase: F10 — título único `Tymur Bogach`.
+- Next phase: ninguna (F10 lista para push/deploy con visto bueno).
 - Resume command: none
 - Recommended effort: low

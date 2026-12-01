@@ -24,8 +24,6 @@ import ogSource from "../assets/gopnik.png";
 
 /** Base HTML shell: SEO head, global scripts, fixed chrome (nav/social/chat) and main frame. */
 interface Props {
-  /** Page name for <title> / og tags */
-  title: string;
   /** true = two-column layout (ProfilePanel sidebar + content) via DualMain */
   dual?: boolean;
   /** Overrides the per-route description from site.pageDescriptions */
@@ -41,9 +39,9 @@ const pathKey = (Astro.url.pathname.replace(/^\/|\/$/g, "") ||
 
 const defaultDescription = site.pageDescriptions[pathKey] ?? site.description;
 
-const { title, dual = false, description = defaultDescription } = Astro.props;
+const { dual = false, description = defaultDescription } = Astro.props;
 
-const pageTitle = `${site.name} | ${title}`;
+const pageTitle = site.name;
 // Optimized at build time — the 1 MB source PNG never ships.
 const ogImage = await getImage({ src: ogSource, width: 800, format: "webp" });
 const ogImageUrl = new URL(ogImage.src, site.url).href;
