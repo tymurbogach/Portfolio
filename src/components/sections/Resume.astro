@@ -50,7 +50,7 @@ const gridId = (label: string) =>
                text-[0.62rem] laptop:text-[0.65rem] tracking-[0.15em] uppercase
                text-[var(--foreground-faint)]
                transition-colors duration-200
-               can-hover:hover:text-[var(--foreground)] active:text-[var(--foreground)]"
+               can-hover:hover:text-[var(--foreground)] can-hover:hover:underline can-hover:hover:underline-offset-4 active:text-[var(--foreground)]"
         aria-expanded="false"
         aria-controls={gridId(label)}
       >
@@ -97,7 +97,7 @@ const gridId = (label: string) =>
             <span class="chip-label">{lang}</span>
             <span
               class="font-hud text-[0.65rem] laptop:text-[var(--type-meta)]
-                         tracking-[0.12em] uppercase font-bold leading-tight text-[var(--chart-2)]"
+                         tracking-[0.12em] uppercase font-bold leading-tight text-[var(--accent)]"
             >
               {level}
             </span>

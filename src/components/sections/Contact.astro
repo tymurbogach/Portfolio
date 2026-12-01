@@ -39,7 +39,8 @@ const { intro, email, location, formSubject, cv_url, cv_url_es, web3formsKey } =
           <a
             href={`mailto:${email}`}
             class="font-hud text-[clamp(0.85rem,1.4vw,1.2rem)] font-bold text-[var(--accent)]
-                   can-hover:hover:text-[var(--secondary)] can-hover:hover:underline can-hover:hover:underline-offset-4 active:text-[var(--secondary)] transition-colors break-all leading-snug self-start"
+                   visited:text-[var(--accent)]
+                   can-hover:hover:text-[var(--foreground)] can-hover:hover:underline can-hover:hover:underline-offset-4 active:text-[var(--foreground)] active:underline transition-colors break-all leading-snug self-start"
           >
             {email}
           </a>
@@ -189,6 +190,7 @@ const { intro, email, location, formSubject, cv_url, cv_url_es, web3formsKey } =
   <a
     href="/privacy"
     class="self-center font-hud text-[0.65rem] tracking-[0.08em] text-[var(--foreground-faint)]
+           visited:text-[var(--foreground-faint)]
            transition-colors duration-200 can-hover:hover:text-[var(--foreground)]
            can-hover:hover:underline can-hover:hover:underline-offset-4"
   >

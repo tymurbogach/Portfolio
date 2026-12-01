@@ -24,8 +24,7 @@ const { links } = Astro.props;
         <!-- CSS mask like NavBar: color comes from bg-, not the img src -->
         <span
           class="mask-icon inline-block shrink-0
-                 bg-[var(--foreground)] can-hover:group-hover:bg-[var(--secondary-foreground)]
-                 opacity-70 can-hover:group-hover:opacity-100
+                 bg-[var(--foreground-faint)] can-hover:group-hover:bg-[var(--secondary-foreground)]
                  transition duration-200
                  can-hover:group-hover:scale-125 can-hover:group-hover:drop-shadow-sm"
           style={`--icon-url: url('${icon}'); width: var(--nav-icon-size); height: var(--nav-icon-size);`}

@@ -85,6 +85,8 @@ const pairs = [
   ["primary", "primary-foreground"],
   ["accent", "accent-foreground"],
   ["muted", "muted-foreground"],
+  // Nav cells / SocialLinks hover fill: secondary bg + secondary-fg text/icons.
+  ["secondary", "secondary-foreground"],
   // Real text usages caught by the browser audit (H1/M1/M2/M3):
   // easter-egg comment, badges on solid --background, cat-labels,
   // email/decrypted/time links, nav-active/pill/B on --card,
@@ -94,6 +96,10 @@ const pairs = [
   ["background", "accent"],
   ["card", "accent"],
   ["card", "muted-foreground"],
+  // CTA hover/active fills: education years (primary on muted), Resume
+  // cat-labels and project src badge (primary on card).
+  ["muted", "primary"],
+  ["card", "primary"],
 ];
 const failures = [];
 
@@ -135,6 +141,19 @@ if (!/color:\s*var\(--accent-foreground\)/.test(btnPrimary)) {
 }
 if (/rgb\(8[\s,]+12[\s,]+28\)/.test(btnPrimary)) {
   failures.push("btn-primary: fixed rgb(8 12 28) ink regressed (H2)");
+}
+
+// H4 regression guard: the outline CTA (btn-accent) must fill solid on
+// hover/active with var(--accent-foreground) text. The old 18 % tint kept
+// accent text on its own tint and fell below 4.5 in 8 of 14 variants.
+const btnAccent = css.match(/@utility btn-accent \{([\s\S]*?)^\}/m)?.[1] ?? "";
+if (!/color:\s*var\(--accent-foreground\)/.test(btnAccent)) {
+  failures.push(
+    "btn-accent: hover/active must use var(--accent-foreground) on solid fill (H4)",
+  );
+}
+if (/color-mix\(in srgb, var\(--accent\) 18%/.test(btnAccent)) {
+  failures.push("btn-accent: 18 % tint hover regressed (H4)");
 }
 
 if (failures.length > 0) {

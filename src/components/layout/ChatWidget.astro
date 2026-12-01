@@ -30,7 +30,8 @@ const { greeting, starters } = await getChatData();
       id="chat-close-btn"
       class="text-[0.7rem] tracking-[0.2em] uppercase px-2 py-0.5 [font-family:inherit]
              border border-[var(--border)] can-hover:hover:border-[var(--accent)]
-             can-hover:hover:text-[var(--accent)] transition-colors duration-150 cursor-pointer"
+             can-hover:hover:text-[var(--accent)] can-hover:hover:bg-[var(--accent-subtle)]
+             transition-colors duration-150 cursor-pointer"
       aria-label="Close chat"
     >
       ×
@@ -53,8 +54,10 @@ const { greeting, starters } = await getChatData();
         <button
           class="chat-starter text-[0.66rem] tracking-[0.12em] uppercase px-2.5 py-1
                  [font-family:inherit] bg-transparent text-[var(--foreground-faint)]
+                 visited:text-[var(--foreground-faint)]
                  border border-[var(--border)] can-hover:hover:border-[var(--accent)]
-                 can-hover:hover:text-[var(--accent)] transition-colors duration-150 cursor-pointer"
+                 can-hover:hover:text-[var(--accent)] can-hover:hover:underline can-hover:hover:underline-offset-2
+                 transition-colors duration-150 cursor-pointer"
           data-q={s.q}
         >
           [ {s.label} ]
@@ -79,6 +82,7 @@ const { greeting, starters } = await getChatData();
       class="px-4 py-3 text-[0.65rem] tracking-[0.2em] uppercase font-bold min-w-16
              bg-[var(--accent)] text-[var(--accent-foreground)] border-none [font-family:inherit]
              transition-colors duration-150 cursor-pointer
+             can-hover:hover:underline can-hover:hover:underline-offset-2
              disabled:bg-[var(--muted)] disabled:text-[var(--muted-foreground)] disabled:cursor-not-allowed"
       aria-label="Send message"
     >
