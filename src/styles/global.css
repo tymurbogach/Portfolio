@@ -64,9 +64,9 @@
 
   /* F07: el marco va fuera, en el body completo (las 14 variantes); este
      token solo lo usa el body. El interior usa --background. El negro es
-     la base anti-flash: cada bloque de tema lo sustituye por su --main-bg
-     propio (casi negro tintado en oscuro, oscuro profundo de la paleta
-     en claro para que el marco destaque). */
+     la base anti-flash: cada bloque de tema lo sustituye por un tono de
+     su propia paleta (oscuro en modo oscuro, claro en modo claro) para
+     que el marco destaque sin romper el modo. */
   --main-bg: rgb(0, 0, 0);
 }
 
@@ -198,7 +198,7 @@
   --shadow-2xl: 0px 4px 8px -2px hsl(0 0% 0% / 0.25);
   /* Derived composites */
   --overlay: rgba(0, 0, 0, 0.55);
-  --main-bg: rgb(13, 15, 26);
+  --main-bg: rgb(240, 240, 255);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -263,7 +263,7 @@
   --shadow-2xl: 0px 1px 4px 0px hsl(220 60% 8% / 0.15);
   --accent-subtle: color-mix(in srgb, var(--accent) 12%, transparent);
   --overlay: rgba(0, 0, 0, 0.45);
-  --main-bg: rgb(8, 12, 28);
+  --main-bg: rgb(236, 240, 252);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -393,7 +393,7 @@
     0 8px 10px -1px hsl(120 100% 15% / 0.15);
   --shadow-2xl: 0 1px 3px 0px hsl(120 100% 15% / 0.35);
   --overlay: rgba(0, 0, 0, 0.55);
-  --main-bg: rgb(3, 26, 3);
+  --main-bg: rgb(196, 240, 196);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -525,7 +525,7 @@
   --shadow-2xl: 3px 3px 0px 0px hsl(325.78 58.18% 56.86% / 2.5);
   /* Derived composites */
   --overlay: rgba(0, 0, 0, 0.55);
-  --main-bg: rgb(26, 16, 22);
+  --main-bg: rgb(178, 225, 235);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -656,7 +656,7 @@
   --shadow-2xl: 0px 2px 4px 0px hsl(0 0% 0% / 1);
   /* Derived composites */
   --overlay: rgba(0, 0, 0, 0.55);
-  --main-bg: rgb(22, 22, 24);
+  --main-bg: rgb(184, 184, 184);
   /* Doom claro: el tenue global (65 %) se queda en 3.1:1 sobre la tarjeta;
      82 % lo sube a ≥4.9 sin cambiar fondo ni tinta. */
   --foreground-faint: color-mix(
@@ -797,7 +797,7 @@
     color-mix(in srgb, var(--accent) 50%, var(--foreground))
   );
   --overlay: rgba(0, 0, 0, 0.45);
-  --main-bg: rgb(30, 28, 22);
+  --main-bg: rgb(237, 233, 222);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -931,7 +931,7 @@
   --surface-glow: color-mix(in srgb, var(--primary) 8%, transparent);
   --gradient-border: linear-gradient(90deg, var(--primary), var(--accent));
   --overlay: rgba(14, 10, 28, 0.5);
-  --main-bg: rgb(14, 10, 28);
+  --main-bg: rgb(218, 212, 200);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -1072,7 +1072,8 @@
    la doble línea contra el borde inferior del marco, que existe solo en
    >=60rem (F06). Bajo 60rem el marco no dibuja borde y el footer necesita
    su border-top de 1px como separación del main. Los bordes laterales del
-   nav-panel (≥30rem) no duplican: el header en fila los separa con
+   nav-panel existen en todos los anchos y no duplican: en móvil las barras
+   ocupan todo el ancho sin adyacencias, el header en fila separa con
    justify-between y footer/desktop usan paneles aislados. */
 @media (min-width: 60rem) {
   footer .nav-panel {
@@ -1411,16 +1412,13 @@ body::after {
   background: var(--card);
   border-color: var(--border);
   border-style: solid;
-  border-width: 1px 0;
+  border-width: 1px;
   border-radius: 0;
   margin: 0;
   box-shadow: none;
-  /* Los bordes laterales solo existen donde el panel flota (≥30rem): bajo
-     30rem las barras van de borde a borde del viewport y el 1px lateral
-     sobra a ras de pantalla. */
+  /* Perímetro cerrado en todos los anchos, incluido móvil: aunque las
+     barras vayan de borde a borde, el 1px lateral cierra la caja. */
   @media (min-width: 30rem) {
-    border-left-width: 1px;
-    border-right-width: 1px;
     box-shadow:
       0 4px 6px -1px rgb(0 0 0 / 0.1),
       0 2px 4px -2px rgb(0 0 0 / 0.1);

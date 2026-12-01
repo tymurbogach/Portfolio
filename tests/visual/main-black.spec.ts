@@ -17,13 +17,13 @@ type Mode = "dark" | "light";
     tintado en oscuro, oscuro profundo de la paleta en claro); el marco
     e interior usan el background de tema. */
 const MAIN_BG: Record<Theme, Record<Mode, string>> = {
-  cyberpunk: { dark: "rgb(5, 5, 14)", light: "rgb(13, 15, 26)" },
-  void: { light: "rgb(8, 12, 28)", dark: "rgb(2, 3, 7)" },
-  matrix: { light: "rgb(3, 26, 3)", dark: "rgb(0, 4, 0)" },
-  bubblegum: { light: "rgb(26, 16, 22)", dark: "rgb(8, 17, 23)" },
-  doom: { light: "rgb(22, 22, 24)", dark: "rgb(9, 9, 9)" },
-  claude: { light: "rgb(30, 28, 22)", dark: "rgb(12, 12, 11)" },
-  bladerunner: { light: "rgb(14, 10, 28)", dark: "rgb(7, 4, 2)" },
+  cyberpunk: { dark: "rgb(5, 5, 14)", light: "rgb(240, 240, 255)" },
+  void: { light: "rgb(236, 240, 252)", dark: "rgb(2, 3, 7)" },
+  matrix: { light: "rgb(196, 240, 196)", dark: "rgb(0, 4, 0)" },
+  bubblegum: { light: "rgb(178, 225, 235)", dark: "rgb(8, 17, 23)" },
+  doom: { light: "rgb(184, 184, 184)", dark: "rgb(9, 9, 9)" },
+  claude: { light: "rgb(237, 233, 222)", dark: "rgb(12, 12, 11)" },
+  bladerunner: { light: "rgb(218, 212, 200)", dark: "rgb(7, 4, 2)" },
 };
 const FRAME_BG: Record<Theme, Record<Mode, string>> = {
   cyberpunk: { dark: "rgb(12, 12, 29)", light: "rgb(248, 249, 250)" },
@@ -337,13 +337,13 @@ test("F06 frame border only at >=60rem", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
 
   const cases = [
-    { width: 390, border: "0px", chrome: "mobile", panelLeft: "0px" },
-    { width: 768, border: "0px", chrome: "mobile", panelLeft: "1px" },
-    { width: 1024, border: "1px", chrome: "desktop", panelLeft: "1px" },
-    { width: 1440, border: "1px", chrome: "desktop", panelLeft: "1px" },
+    { width: 390, border: "0px", chrome: "mobile" },
+    { width: 768, border: "0px", chrome: "mobile" },
+    { width: 1024, border: "1px", chrome: "desktop" },
+    { width: 1440, border: "1px", chrome: "desktop" },
   ] as const;
 
-  for (const { width, border, chrome, panelLeft } of cases) {
+  for (const { width, border, chrome } of cases) {
     await page.setViewportSize({ width, height: 900 });
     const measured = await page.evaluate(() => {
       const frame = document.querySelector<HTMLElement>(
@@ -410,12 +410,9 @@ test("F06 frame border only at >=60rem", async ({ page }) => {
       measured.scrollWidth,
       `${label}: no horizontal overflow`,
     ).toBeLessThanOrEqual(measured.viewportWidth + 1);
-    // nav-panel: 1px arriba/abajo siempre; laterales solo donde el panel
-    // flota (>=30rem), a ras de viewport (<30rem) no hay borde lateral.
+    // nav-panel: perímetro completo de 1px en todos los anchos.
     expect(measured.panelBorderTop, `${label}: nav-panel top`).toBe("1px");
-    expect(measured.panelBorderLeft, `${label}: nav-panel left`).toBe(
-      panelLeft,
-    );
+    expect(measured.panelBorderLeft, `${label}: nav-panel left`).toBe("1px");
     expect(measured.panelRadius, `${label}: nav-panel radius`).toBe("0px");
     if (chrome === "mobile") {
       // Separation comes from the fixed header/footer, not the frame.
