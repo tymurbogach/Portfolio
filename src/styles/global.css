@@ -62,8 +62,11 @@
     var(--background)
   );
 
-  /* F07: el negro va fuera, en el body completo (las 14 variantes);
-     este token solo lo usa el body. El interior usa --background. */
+  /* F07: el marco va fuera, en el body completo (las 14 variantes); este
+     token solo lo usa el body. El interior usa --background. El negro es
+     la base anti-flash: cada bloque de tema lo sustituye por su --main-bg
+     propio (casi negro tintado en oscuro, oscuro profundo de la paleta
+     en claro para que el marco destaque). */
   --main-bg: rgb(0, 0, 0);
 }
 
@@ -129,6 +132,7 @@
 
   /* Derived composites */
   --overlay: rgba(0, 0, 0, 0.75);
+  --main-bg: rgb(5, 5, 14);
 
   /* Layout — mobile base */
   --scroll-offset: 60px;
@@ -194,6 +198,7 @@
   --shadow-2xl: 0px 4px 8px -2px hsl(0 0% 0% / 0.25);
   /* Derived composites */
   --overlay: rgba(0, 0, 0, 0.55);
+  --main-bg: rgb(13, 15, 26);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -258,6 +263,7 @@
   --shadow-2xl: 0px 1px 4px 0px hsl(220 60% 8% / 0.15);
   --accent-subtle: color-mix(in srgb, var(--accent) 12%, transparent);
   --overlay: rgba(0, 0, 0, 0.45);
+  --main-bg: rgb(8, 12, 28);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -323,6 +329,7 @@
   --accent-subtle: color-mix(in srgb, var(--accent) 12%, transparent);
   --surface-glow: color-mix(in srgb, var(--accent) 7%, transparent);
   --overlay: rgba(0, 0, 0, 0.75);
+  --main-bg: rgb(2, 3, 7);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -386,6 +393,7 @@
     0 8px 10px -1px hsl(120 100% 15% / 0.15);
   --shadow-2xl: 0 1px 3px 0px hsl(120 100% 15% / 0.35);
   --overlay: rgba(0, 0, 0, 0.55);
+  --main-bg: rgb(3, 26, 3);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -449,6 +457,7 @@
     0 8px 10px -1px hsl(120 100% 50% / 0.15);
   --shadow-2xl: 0 1px 6px 0px hsl(120 100% 50% / 0.35);
   --overlay: rgba(0, 0, 0, 0.8);
+  --main-bg: rgb(0, 4, 0);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -516,6 +525,7 @@
   --shadow-2xl: 3px 3px 0px 0px hsl(325.78 58.18% 56.86% / 2.5);
   /* Derived composites */
   --overlay: rgba(0, 0, 0, 0.55);
+  --main-bg: rgb(26, 16, 22);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -583,6 +593,7 @@
   --shadow-2xl: 3px 3px 0px 0px hsl(206.1538 28.0576% 27.2549% / 2.5);
   /* Derived composites */
   --overlay: rgba(0, 0, 0, 0.75);
+  --main-bg: rgb(8, 17, 23);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -645,6 +656,7 @@
   --shadow-2xl: 0px 2px 4px 0px hsl(0 0% 0% / 1);
   /* Derived composites */
   --overlay: rgba(0, 0, 0, 0.55);
+  --main-bg: rgb(22, 22, 24);
   /* Doom claro: el tenue global (65 %) se queda en 3.1:1 sobre la tarjeta;
      82 % lo sube a ≥4.9 sin cambiar fondo ni tinta. */
   --foreground-faint: color-mix(
@@ -714,6 +726,7 @@
   --shadow-2xl: 0px 2px 5px 0px hsl(0 0% 0% / 1.5);
   /* Derived composites */
   --overlay: rgba(0, 0, 0, 0.75);
+  --main-bg: rgb(9, 9, 9);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -784,6 +797,7 @@
     color-mix(in srgb, var(--accent) 50%, var(--foreground))
   );
   --overlay: rgba(0, 0, 0, 0.45);
+  --main-bg: rgb(30, 28, 22);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -849,6 +863,7 @@
     color-mix(in srgb, var(--accent) 50%, var(--foreground))
   );
   --overlay: rgba(0, 0, 0, 0.7);
+  --main-bg: rgb(12, 12, 11);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -916,6 +931,7 @@
   --surface-glow: color-mix(in srgb, var(--primary) 8%, transparent);
   --gradient-border: linear-gradient(90deg, var(--primary), var(--accent));
   --overlay: rgba(14, 10, 28, 0.5);
+  --main-bg: rgb(14, 10, 28);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -979,6 +995,7 @@
   --surface-glow: color-mix(in srgb, var(--primary) 8%, transparent);
   --gradient-border: linear-gradient(90deg, var(--primary), var(--accent));
   --overlay: rgba(8, 4, 2, 0.88);
+  --main-bg: rgb(7, 4, 2);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -1054,7 +1071,9 @@
    El footer solo monta un nav-panel (Footer + SocialLinks): su regla evita
    la doble línea contra el borde inferior del marco, que existe solo en
    >=60rem (F06). Bajo 60rem el marco no dibuja borde y el footer necesita
-   su border-top de 1px como separación del main. */
+   su border-top de 1px como separación del main. Los bordes laterales del
+   nav-panel (≥30rem) no duplican: el header en fila los separa con
+   justify-between y footer/desktop usan paneles aislados. */
 @media (min-width: 60rem) {
   footer .nav-panel {
     border-top: none;
@@ -1396,7 +1415,12 @@ body::after {
   border-radius: 0;
   margin: 0;
   box-shadow: none;
+  /* Los bordes laterales solo existen donde el panel flota (≥30rem): bajo
+     30rem las barras van de borde a borde del viewport y el 1px lateral
+     sobra a ras de pantalla. */
   @media (min-width: 30rem) {
+    border-left-width: 1px;
+    border-right-width: 1px;
     box-shadow:
       0 4px 6px -1px rgb(0 0 0 / 0.1),
       0 2px 4px -2px rgb(0 0 0 / 0.1);
