@@ -13,8 +13,18 @@ const THEMES = [
 type Theme = (typeof THEMES)[number];
 type Mode = "dark" | "light";
 
-/** F07: body negro siempre; marco e interior con el background de tema. */
-const BODY_BG = "rgb(0, 0, 0)";
+/** F07: el body lleva el fondo oscuro propio de cada tema (casi negro
+    tintado en oscuro, oscuro profundo de la paleta en claro); el marco
+    e interior usan el background de tema. */
+const MAIN_BG: Record<Theme, Record<Mode, string>> = {
+  cyberpunk: { dark: "rgb(5, 5, 14)", light: "rgb(13, 15, 26)" },
+  void: { light: "rgb(8, 12, 28)", dark: "rgb(2, 3, 7)" },
+  matrix: { light: "rgb(3, 26, 3)", dark: "rgb(0, 4, 0)" },
+  bubblegum: { light: "rgb(26, 16, 22)", dark: "rgb(8, 17, 23)" },
+  doom: { light: "rgb(22, 22, 24)", dark: "rgb(9, 9, 9)" },
+  claude: { light: "rgb(30, 28, 22)", dark: "rgb(12, 12, 11)" },
+  bladerunner: { light: "rgb(14, 10, 28)", dark: "rgb(7, 4, 2)" },
+};
 const FRAME_BG: Record<Theme, Record<Mode, string>> = {
   cyberpunk: { dark: "rgb(12, 12, 29)", light: "rgb(248, 249, 250)" },
   void: { light: "rgb(248, 250, 255)", dark: "rgb(6, 8, 16)" },
@@ -79,7 +89,9 @@ test.beforeEach(async ({ page }) => {
   await page.route(/umami|analytics/, (route) => route.abort());
 });
 
-test("body is black, frame matches the theme background", async ({ page }) => {
+test("body uses the theme backdrop, frame matches the theme background", async ({
+  page,
+}) => {
   await page.goto("/", { waitUntil: "networkidle" });
 
   for (const width of WIDTHS) {
@@ -105,7 +117,7 @@ test("body is black, frame matches the theme background", async ({ page }) => {
         });
         const expected = FRAME_BG[theme][mode];
         const label = `${theme} ${mode} at ${width}px`;
-        expect(measured.bodyBg, `${label}: body bg`).toBe(BODY_BG);
+        expect(measured.bodyBg, `${label}: body bg`).toBe(MAIN_BG[theme][mode]);
         expect(measured.frameBg, `${label}: frame bg`).toBe(expected);
         // Interior liso: sin radiales ni viñeta.
         expect(measured.frameImage, `${label}: background-image`).toBe("none");
@@ -206,7 +218,7 @@ test("privacy frame matches the theme without fades", async ({ page }) => {
         });
         const expected = FRAME_BG[theme][mode];
         const label = `privacy ${theme} ${mode} at ${width}px`;
-        expect(measured.bodyBg, `${label}: body bg`).toBe(BODY_BG);
+        expect(measured.bodyBg, `${label}: body bg`).toBe(MAIN_BG[theme][mode]);
         expect(measured.frameBg, `${label}: frame bg`).toBe(expected);
         expect(measured.frameImage, `${label}: background-image`).toBe("none");
         expect(measured.frameShadow, `${label}: box-shadow`).toBe("none");
@@ -325,13 +337,13 @@ test("F06 frame border only at >=60rem", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
 
   const cases = [
-    { width: 390, border: "0px", chrome: "mobile" },
-    { width: 768, border: "0px", chrome: "mobile" },
-    { width: 1024, border: "1px", chrome: "desktop" },
-    { width: 1440, border: "1px", chrome: "desktop" },
+    { width: 390, border: "0px", chrome: "mobile", panelLeft: "0px" },
+    { width: 768, border: "0px", chrome: "mobile", panelLeft: "1px" },
+    { width: 1024, border: "1px", chrome: "desktop", panelLeft: "1px" },
+    { width: 1440, border: "1px", chrome: "desktop", panelLeft: "1px" },
   ] as const;
 
-  for (const { width, border, chrome } of cases) {
+  for (const { width, border, chrome, panelLeft } of cases) {
     await page.setViewportSize({ width, height: 900 });
     const measured = await page.evaluate(() => {
       const frame = document.querySelector<HTMLElement>(
@@ -398,9 +410,12 @@ test("F06 frame border only at >=60rem", async ({ page }) => {
       measured.scrollWidth,
       `${label}: no horizontal overflow`,
     ).toBeLessThanOrEqual(measured.viewportWidth + 1);
-    // nav-panel chrome untouched on every band.
+    // nav-panel: 1px arriba/abajo siempre; laterales solo donde el panel
+    // flota (>=30rem), a ras de viewport (<30rem) no hay borde lateral.
     expect(measured.panelBorderTop, `${label}: nav-panel top`).toBe("1px");
-    expect(measured.panelBorderLeft, `${label}: nav-panel left`).toBe("0px");
+    expect(measured.panelBorderLeft, `${label}: nav-panel left`).toBe(
+      panelLeft,
+    );
     expect(measured.panelRadius, `${label}: nav-panel radius`).toBe("0px");
     if (chrome === "mobile") {
       // Separation comes from the fixed header/footer, not the frame.
