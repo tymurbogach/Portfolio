@@ -83,7 +83,7 @@ npx astro sync && npm run dev  # verificación manual del usuario
 | F01   | Split verbatim Sidebar + ContentPanel        | Completada  |
 | F02   | Voladizo coordinado                          | Cancelada   |
 | F03   | Alinear y centrar ambas columnas             | In progress |
-| F04   | Decisión de alcance + auditoría de contraste | Pending     |
+| F04   | Decisión de alcance + auditoría de contraste | Completada  |
 | F05   | Main negro plano + fades realineados         | Pending     |
 | F06   | Sin bordes del main en móvil                 | Pending     |
 
@@ -115,22 +115,28 @@ npx astro sync && npm run dev  # verificación manual del usuario
 
 - Objective: cerrar ambigüedades bloqueantes en una subsección del plan: valor exacto del "negro", matriz 7 temas × 2 modos con fondo+foreground del main, y decisiones body/grano/theme-color/tokens/vars.
 - Tasks:
-  - [ ] Auditoría de contraste y matriz 14 variantes (fondo+foreground del main por variante).
-  - [ ] Decidir negro global vs solo-modos-oscuros (+ token claro coherente si aplica).
-  - [ ] Decidir body-vs-atmosphere (body == fondo matriz a todos los anchos, o negro solo móvil con mecanismo nombrado, o letterbox aceptado con captura).
-  - [ ] Decidir grano (`body::after`), `theme-color`, qué tokens NO cambian y destino de `--atmosphere-*`.
-  - [ ] Exigir ≥4.5:1 para todo texto de lectura (cuerpo, muted, faint); 3:1 solo display grande/no-textual documentado.
+  - [x] Auditoría de contraste y matriz 14 variantes (fondo+foreground del main por variante).
+  - [x] Decidir negro global vs solo-modos-oscuros (+ token claro coherente si aplica).
+  - [x] Decidir body-vs-atmosphere (body == fondo matriz a todos los anchos, o negro solo móvil con mecanismo nombrado, o letterbox aceptado con captura).
+  - [x] Decidir grano (`body::after`), `theme-color`, qué tokens NO cambian y destino de `--atmosphere-*`.
+  - [x] Exigir ≥4.5:1 para todo texto de lectura (cuerpo, muted, faint); 3:1 solo display grande/no-textual documentado.
 - Dependencies: ninguna. Bloquea F05/F06.
 - Acceptance criteria:
-  - [ ] Valor exacto del negro fijado (literal vs `var(--main-bg)` por tema) con justificación ante `AGENTS.md`.
-  - [ ] Tabla 14 variantes con fondo+foreground y ratios calculados o medidos.
-  - [ ] Decisiones explícitas body/grano/theme-color/tokens/vars huérfanas.
-  - [ ] F05/F06 no se implementan sin esta decisión aprobada por el usuario.
+  - [x] Valor exacto del negro fijado (literal vs `var(--main-bg)` por tema) con justificación ante `AGENTS.md`.
+  - [x] Tabla 14 variantes con fondo+foreground y ratios calculados o medidos.
+  - [x] Decisiones explícitas body/grano/theme-color/tokens/vars huérfanas.
+  - [x] F05/F06 no se implementan sin esta decisión aprobada por el usuario.
 - Required tests: `npx prettier --check TASKS.md` + revisión del usuario de la matriz.
-- Test evidence: pendiente.
+- Test evidence: `explora` F04 en `/tmp/opencode/F04-matriz.md` — 7/7 oscuros fg/faint/muted ≥4.5:1 sobre #000 (13.49–18.22 / 6.17–8.10 / 5.39–9.23); 7/7 claros fg 1.08–1.82 (no llegan). Usuario confirma dirección: oscuro lo de fuera + ajustar el body. `prettier --check TASKS.md` en verde tras registrar la decisión.
+- Decisión F04 (aprobada para F05/F06):
+  - Negro `#000` literal solo en modos oscuros (exterior `body` + marco `.atmosphere`); modos claros mantienen su fondo de tema sin cambios. Excepción justificada a `AGENTS.md`: el negro es el fondo del marco exterior, los tokens de texto no cambian porque ya pasan ≥4.5:1 en oscuros.
+  - `body == fondo matriz` a todos los anchos (mecanismo simple: en ≥60rem el body queda oculto tras `laptop:inset-0`).
+  - Grano `body::after`: sin cambios (monocromo, luminancia despreciable sobre negro).
+  - `theme-color`: fijar a `#000` para acompañar el exterior negro en oscuros (modo por defecto).
+  - Tokens de texto: sin cambios. Vars `--atmosphere-*`: eliminar en F05 (quedan sin consumidor).
 - Files changed: `TASKS.md`.
 - Risks: el usuario puede rechazar texto claro forzado en temas claros; entonces el negro global es inviable y el alcance cae a solo-modos-oscuros.
-- Status: Pending
+- Status: Completada
 
 ### F05: Main negro plano + retirar degradado, realinear fades
 
@@ -180,12 +186,13 @@ npx astro sync && npm run dev  # verificación manual del usuario
 
 ## 8. Completed phases
 
-| Phase | Outcome                              | Verification                                 | Commit    |
-| ----- | ------------------------------------ | -------------------------------------------- | --------- |
-| F01   | Split verbatim, sin cambios visuales | check 0 errores, build Complete, prettier OK | `cd429ab` |
+| Phase | Outcome                                    | Verification                                 | Commit           |
+| ----- | ------------------------------------------ | -------------------------------------------- | ---------------- |
+| F01   | Split verbatim, sin cambios visuales       | check 0 errores, build Complete, prettier OK | `cd429ab`        |
+| F04   | Alcance solo-oscuros + matriz 14 variantes | explora F04 + prettier OK, decisión aprobada | pendiente commit |
 
 ## 9. Recommended next action
 
-- Next phase: F04 — cerrar matriz negro global vs solo-oscuros y decisiones body/grano/theme-color con el usuario.
-- Resume command: none (modo `plan`; `run F04` solo a petición explícita, y no implementa CSS).
-- Recommended effort: low
+- Next phase: F05 — main negro plano + fades realineados (decisión F04 registrada).
+- Resume command: none
+- Recommended effort: medium
