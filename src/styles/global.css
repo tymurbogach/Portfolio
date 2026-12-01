@@ -80,10 +80,10 @@
   --secondary: rgb(255, 230, 0);
   --secondary-foreground: rgb(12, 12, 29);
   --muted: rgb(21, 21, 48);
-  --muted-foreground: rgb(128, 133, 166);
+  --muted-foreground: rgb(142, 147, 180);
   --accent: rgb(0, 255, 204);
   --accent-foreground: rgb(12, 12, 29);
-  --border: rgb(46, 46, 94);
+  --border: rgb(96, 96, 152);
   --chart-1: rgb(255, 0, 200);
   --chart-2: rgb(144, 0, 255);
   --chart-3: rgb(0, 229, 255);
@@ -93,8 +93,8 @@
   --popover: rgb(30, 30, 63);
   --popover-foreground: rgb(236, 239, 244);
   --destructive: rgb(255, 61, 0);
-  --destructive-foreground: rgb(255, 255, 255);
-  --input: rgb(46, 46, 94);
+  --destructive-foreground: rgb(12, 12, 29);
+  --input: rgb(96, 96, 152);
   --ring: rgb(255, 0, 200);
   --radius: 0.5rem;
   /* Sidebar */
@@ -104,7 +104,7 @@
   --sidebar-primary-foreground: rgb(255, 255, 255);
   --sidebar-accent: rgb(0, 255, 204);
   --sidebar-accent-foreground: rgb(12, 12, 29);
-  --sidebar-border: rgb(46, 46, 94);
+  --sidebar-border: rgb(96, 96, 152);
   --sidebar-ring: rgb(255, 0, 200);
   /* Fonts */
   --font-sans: Outfit, sans-serif;
@@ -142,26 +142,26 @@
   --background: rgb(248, 249, 250);
   --foreground: rgb(12, 12, 29);
   --card: rgb(255, 255, 255);
-  --primary: rgb(214, 0, 168);
+  --primary: rgb(200, 0, 158);
   --primary-foreground: rgb(255, 255, 255);
   --secondary: rgb(240, 240, 255);
   --secondary-foreground: rgb(12, 12, 29);
   --muted: rgb(240, 240, 255);
   --muted-foreground: rgb(12, 12, 29);
-  --accent: rgb(0, 130, 104);
+  --accent: rgb(0, 120, 96);
   --accent-foreground: rgb(255, 255, 255);
-  --border: rgb(223, 230, 233);
+  --border: rgb(130, 136, 158);
   --chart-1: rgb(255, 0, 200);
   --chart-2: rgb(144, 0, 255);
   --chart-3: rgb(0, 229, 255);
   --chart-4: rgb(0, 255, 204);
-  --chart-5: rgb(255, 230, 0);
+  --chart-5: rgb(130, 110, 0);
   --card-foreground: rgb(12, 12, 29);
   --popover: rgb(255, 255, 255);
   --popover-foreground: rgb(12, 12, 29);
-  --destructive: rgb(255, 61, 0);
+  --destructive: rgb(200, 45, 0);
   --destructive-foreground: rgb(255, 255, 255);
-  --input: rgb(223, 230, 233);
+  --input: rgb(130, 136, 158);
   --ring: rgb(255, 0, 200);
   --radius: 0.5rem;
   /* Sidebar */
@@ -171,7 +171,7 @@
   --sidebar-primary-foreground: rgb(255, 255, 255);
   --sidebar-accent: rgb(0, 255, 204);
   --sidebar-accent-foreground: rgb(12, 12, 29);
-  --sidebar-border: rgb(223, 230, 233);
+  --sidebar-border: rgb(130, 136, 158);
   --sidebar-ring: rgb(255, 0, 200);
   /* Fonts */
   --font-sans: Outfit, sans-serif;
@@ -212,25 +212,25 @@
   --secondary-foreground: rgb(255, 255, 255);
   --muted: rgb(236, 240, 252);
   --muted-foreground: rgb(85, 95, 125);
-  --accent: rgb(0, 131, 109);
+  --accent: rgb(0, 120, 100);
   --accent-foreground: rgb(255, 255, 255);
-  --destructive: rgb(220, 50, 50);
+  --destructive: rgb(190, 40, 40);
   --destructive-foreground: rgb(255, 255, 255);
-  --border: rgb(212, 218, 238);
-  --input: rgb(212, 218, 238);
+  --border: rgb(128, 139, 180);
+  --input: rgb(128, 139, 180);
   --ring: rgb(0, 158, 132);
   --chart-1: rgb(0, 158, 132);
   --chart-2: rgb(0, 120, 100);
   --chart-3: rgb(215, 95, 10);
   --chart-4: rgb(85, 95, 125);
-  --chart-5: rgb(0, 200, 170);
+  --chart-5: rgb(0, 125, 105);
   --sidebar: rgb(236, 240, 252);
   --sidebar-foreground: rgb(8, 12, 28);
   --sidebar-primary: rgb(0, 158, 132);
   --sidebar-primary-foreground: rgb(255, 255, 255);
   --sidebar-accent: rgb(255, 255, 255);
   --sidebar-accent-foreground: rgb(8, 12, 28);
-  --sidebar-border: rgb(212, 218, 238);
+  --sidebar-border: rgb(128, 139, 180);
   --sidebar-ring: rgb(0, 158, 132);
   --font-sans: "JetBrains Mono", monospace;
   --font-serif: serif;
@@ -272,16 +272,16 @@
   --popover-foreground: rgb(212, 222, 238);
   --primary: rgb(255, 126, 38);
   --primary-foreground: rgb(6, 8, 16);
-  --secondary: rgb(0, 130, 110);
+  --secondary: rgb(0, 105, 88);
   --secondary-foreground: rgb(212, 222, 238);
   --muted: rgb(16, 20, 36);
   --muted-foreground: rgb(118, 132, 160);
   --accent: rgb(0, 184, 154);
   --accent-foreground: rgb(6, 8, 16);
   --destructive: rgb(255, 85, 85);
-  --destructive-foreground: rgb(212, 222, 238);
-  --border: rgb(22, 26, 46);
-  --input: rgb(22, 26, 46);
+  --destructive-foreground: rgb(6, 8, 16);
+  --border: rgb(88, 100, 150);
+  --input: rgb(88, 100, 150);
   --ring: rgb(0, 184, 154);
   --chart-1: rgb(0, 184, 154);
   --chart-2: rgb(0, 148, 124);
@@ -294,7 +294,7 @@
   --sidebar-primary-foreground: rgb(6, 8, 16);
   --sidebar-accent: rgb(16, 20, 36);
   --sidebar-accent-foreground: rgb(212, 222, 238);
-  --sidebar-border: rgb(22, 26, 46);
+  --sidebar-border: rgb(88, 100, 150);
   --sidebar-ring: rgb(0, 184, 154);
   --font-sans: "JetBrains Mono", monospace;
   --font-serif: serif;
@@ -341,18 +341,18 @@
   --secondary-foreground: rgb(236, 255, 236);
   --muted: rgb(196, 240, 196);
   --muted-foreground: rgb(0, 100, 20);
-  --accent: rgb(0, 136, 37);
-  --accent-foreground: rgb(0, 0, 0);
+  --accent: rgb(0, 125, 32);
+  --accent-foreground: rgb(236, 255, 236);
   --destructive: rgb(180, 0, 30);
   --destructive-foreground: rgb(255, 255, 255);
   --border: rgb(0, 120, 30);
   --input: rgb(0, 120, 30);
-  --ring: rgb(0, 180, 50);
+  --ring: rgb(0, 140, 38);
   --chart-1: rgb(0, 180, 50);
   --chart-2: rgb(0, 190, 170);
   --chart-3: rgb(0, 100, 20);
   --chart-4: rgb(57, 200, 20);
-  --chart-5: rgb(0, 220, 60);
+  --chart-5: rgb(0, 125, 28);
   --sidebar: rgb(236, 255, 236);
   --sidebar-foreground: rgb(0, 40, 0);
   --sidebar-primary: rgb(0, 140, 30);
@@ -408,8 +408,8 @@
   --accent-foreground: rgb(0, 0, 0);
   --destructive: rgb(255, 30, 60);
   --destructive-foreground: rgb(0, 0, 0);
-  --border: rgb(0, 80, 20);
-  --input: rgb(0, 80, 20);
+  --border: rgb(0, 110, 30);
+  --input: rgb(0, 110, 30);
   --ring: rgb(0, 255, 65);
   --chart-1: rgb(0, 255, 65);
   --chart-2: rgb(57, 255, 20);
@@ -422,7 +422,7 @@
   --sidebar-primary-foreground: rgb(0, 0, 0);
   --sidebar-accent: rgb(0, 255, 65);
   --sidebar-accent-foreground: rgb(0, 0, 0);
-  --sidebar-border: rgb(0, 80, 20);
+  --sidebar-border: rgb(0, 110, 30);
   --sidebar-ring: rgb(0, 255, 65);
   --font-sans: "JetBrains Mono", monospace;
   --font-serif: "JetBrains Mono", monospace;
@@ -464,18 +464,18 @@
   --secondary-foreground: rgb(28, 18, 24);
   --muted: rgb(178, 225, 235);
   --muted-foreground: rgb(90, 60, 75);
-  --accent: rgb(116, 105, 77);
+  --accent: rgb(108, 97, 70);
   --accent-foreground: rgb(255, 255, 255);
   --border: rgb(208, 79, 153);
   --chart-1: rgb(230, 112, 171);
   --chart-2: rgb(132, 210, 226);
   --chart-3: rgb(251, 226, 167);
   --chart-4: rgb(243, 160, 202);
-  --chart-5: rgb(147, 208, 143);
+  --chart-5: rgb(45, 115, 45);
   --card-foreground: rgb(28, 18, 24);
   --popover: rgb(253, 237, 201);
   --popover-foreground: rgb(28, 18, 24);
-  --destructive: rgb(255, 100, 130);
+  --destructive: rgb(198, 38, 78);
   --destructive-foreground: rgb(255, 255, 255);
   --input: rgb(208, 79, 153);
   --ring: rgb(208, 79, 153);
@@ -531,9 +531,9 @@
   --secondary-foreground: rgb(18, 36, 46);
   --muted: rgb(36, 39, 43);
   --muted-foreground: rgb(155, 175, 185);
-  --accent: rgb(198, 123, 150);
+  --accent: rgb(210, 138, 163);
   --accent-foreground: rgb(0, 0, 0);
-  --border: rgb(50, 72, 89);
+  --border: rgb(88, 110, 128);
   --chart-1: rgb(80, 175, 182);
   --chart-2: rgb(228, 162, 177);
   --chart-3: rgb(198, 123, 150);
@@ -544,7 +544,7 @@
   --popover-foreground: rgb(225, 230, 235);
   --destructive: rgb(255, 100, 130);
   --destructive-foreground: rgb(18, 36, 46);
-  --input: rgb(50, 72, 89);
+  --input: rgb(88, 110, 128);
   --ring: rgb(251, 226, 167);
   --radius: 0.4rem;
   /* Sidebar */
@@ -592,25 +592,25 @@
   --background: rgb(204, 204, 204);
   --foreground: rgb(31, 31, 31);
   --card: rgb(176, 176, 176);
-  --primary: rgb(171, 26, 26);
+  --primary: rgb(160, 24, 24);
   --primary-foreground: rgb(255, 255, 255);
   --secondary: rgb(85, 107, 47);
   --secondary-foreground: rgb(255, 255, 255);
   --muted: rgb(184, 184, 184);
-  --muted-foreground: rgb(73, 73, 73);
-  --accent: rgb(49, 90, 125);
+  --muted-foreground: rgb(58, 58, 58);
+  --accent: rgb(32, 64, 94);
   --accent-foreground: rgb(255, 255, 255);
   --border: rgb(80, 80, 80);
   --chart-1: rgb(183, 28, 28);
   --chart-2: rgb(180, 90, 60);
   --chart-3: rgb(70, 130, 180);
   --chart-4: rgb(255, 111, 0);
-  --chart-5: rgb(220, 90, 40);
+  --chart-5: rgb(150, 50, 20);
   --card-foreground: rgb(31, 31, 31);
   --popover: rgb(176, 176, 176);
   --popover-foreground: rgb(31, 31, 31);
-  --destructive: rgb(255, 111, 0);
-  --destructive-foreground: rgb(0, 0, 0);
+  --destructive: rgb(150, 55, 0);
+  --destructive-foreground: rgb(255, 255, 255);
   --input: rgb(80, 80, 80);
   --ring: rgb(183, 28, 28);
   --radius: 0rem;
@@ -645,6 +645,13 @@
   --shadow-2xl: 0px 2px 4px 0px hsl(0 0% 0% / 1);
   /* Derived composites */
   --overlay: rgba(0, 0, 0, 0.55);
+  /* Doom claro: el tenue global (65 %) se queda en 3.1:1 sobre la tarjeta;
+     82 % lo sube a ≥4.9 sin cambiar fondo ni tinta. */
+  --foreground-faint: color-mix(
+    in srgb,
+    var(--foreground) 82%,
+    var(--background)
+  );
 }
 
 /* ═══════════════════════════════════════════════════
@@ -662,7 +669,7 @@
   --muted-foreground: rgb(160, 160, 160);
   --accent: rgb(100, 181, 246);
   --accent-foreground: rgb(0, 0, 0);
-  --border: rgb(74, 74, 74);
+  --border: rgb(110, 110, 110);
   --chart-1: rgb(229, 57, 53);
   --chart-2: rgb(104, 159, 56);
   --chart-3: rgb(100, 181, 246);
@@ -673,7 +680,7 @@
   --popover-foreground: rgb(224, 224, 224);
   --destructive: rgb(255, 160, 0);
   --destructive-foreground: rgb(0, 0, 0);
-  --input: rgb(74, 74, 74);
+  --input: rgb(110, 110, 110);
   --ring: rgb(229, 57, 53);
   --radius: 0rem;
   /* Sidebar */
@@ -683,7 +690,7 @@
   --sidebar-primary-foreground: rgb(255, 255, 255);
   --sidebar-accent: rgb(100, 181, 246);
   --sidebar-accent-foreground: rgb(0, 0, 0);
-  --sidebar-border: rgb(74, 74, 74);
+  --sidebar-border: rgb(110, 110, 110);
   --sidebar-ring: rgb(229, 57, 53);
   /* Fonts */
   --font-sans: "Oxanium", sans-serif;
@@ -719,18 +726,18 @@
   --card-foreground: rgb(20, 20, 19);
   --popover: rgb(255, 255, 255);
   --popover-foreground: rgb(40, 38, 27);
-  --primary: rgb(174, 86, 57);
+  --primary: rgb(165, 80, 52);
   --primary-foreground: rgb(255, 255, 255);
   --secondary: rgb(233, 230, 220);
   --secondary-foreground: rgb(83, 81, 70);
   --muted: rgb(237, 233, 222);
   --muted-foreground: rgb(106, 105, 101);
-  --accent: rgb(174, 86, 57);
+  --accent: rgb(165, 80, 52);
   --accent-foreground: rgb(255, 255, 255);
   --destructive: rgb(153, 27, 27);
   --destructive-foreground: rgb(255, 255, 255);
-  --border: rgb(218, 217, 212);
-  --input: rgb(180, 178, 167);
+  --border: rgb(140, 138, 128);
+  --input: rgb(140, 138, 128);
   --ring: rgb(201, 100, 66);
   --chart-1: rgb(176, 87, 48);
   --chart-2: rgb(156, 135, 245);
@@ -743,7 +750,7 @@
   --sidebar-primary-foreground: rgb(251, 251, 251);
   --sidebar-accent: rgb(233, 230, 220);
   --sidebar-accent-foreground: rgb(52, 52, 52);
-  --sidebar-border: rgb(218, 217, 212);
+  --sidebar-border: rgb(140, 138, 128);
   --sidebar-ring: rgb(201, 100, 66);
   --font-sans: system-ui, -apple-system, sans-serif;
   --font-serif: ui-serif, Georgia, serif;
@@ -764,6 +771,13 @@
     0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px hsl(0 0% 0% / 0.1);
   --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
   --accent-subtle: color-mix(in srgb, var(--accent) 12%, transparent);
+  /* Claude claro: el tenue global (65 %) se queda en ~3.9:1; 78 % lo sube
+     a ≥5.4 sin cambiar fondo ni tinta. */
+  --foreground-faint: color-mix(
+    in srgb,
+    var(--foreground) 78%,
+    var(--background)
+  );
   --gradient-border: linear-gradient(
     90deg,
     var(--accent),
@@ -790,10 +804,10 @@
   --muted-foreground: rgb(160, 158, 148);
   --accent: rgb(217, 119, 87);
   --accent-foreground: rgb(0, 0, 0);
-  --destructive: rgb(239, 68, 68);
-  --destructive-foreground: rgb(255, 255, 255);
-  --border: rgb(58, 58, 54);
-  --input: rgb(72, 71, 66);
+  --destructive: rgb(244, 90, 90);
+  --destructive-foreground: rgb(30, 30, 28);
+  --border: rgb(110, 110, 104);
+  --input: rgb(110, 110, 104);
   --ring: rgb(217, 119, 87);
   --chart-1: rgb(217, 119, 87);
   --chart-2: rgb(156, 135, 245);
@@ -806,7 +820,7 @@
   --sidebar-primary-foreground: rgb(255, 255, 255);
   --sidebar-accent: rgb(40, 40, 38);
   --sidebar-accent-foreground: rgb(195, 192, 182);
-  --sidebar-border: rgb(58, 58, 54);
+  --sidebar-border: rgb(110, 110, 104);
   --sidebar-ring: rgb(217, 119, 87);
   --font-sans: system-ui, -apple-system, sans-serif;
   --font-serif: ui-serif, Georgia, serif;
@@ -849,16 +863,16 @@
   --popover-foreground: rgb(14, 10, 28);
   --primary: rgb(180, 67, 9);
   --primary-foreground: rgb(246, 241, 231);
-  --secondary: rgb(160, 110, 20);
+  --secondary: rgb(138, 92, 12);
   --secondary-foreground: rgb(246, 241, 231);
   --muted: rgb(218, 212, 200);
   --muted-foreground: rgb(90, 75, 100);
-  --accent: rgb(23, 111, 144);
+  --accent: rgb(20, 102, 134);
   --accent-foreground: rgb(255, 255, 255);
   --destructive: rgb(185, 40, 30);
   --destructive-foreground: rgb(246, 241, 231);
-  --border: rgb(180, 170, 150);
-  --input: rgb(180, 170, 150);
+  --border: rgb(140, 130, 112);
+  --input: rgb(140, 130, 112);
   --ring: rgb(195, 72, 10);
   --chart-1: rgb(195, 72, 10);
   --chart-2: rgb(28, 138, 178);
@@ -871,7 +885,7 @@
   --sidebar-primary-foreground: rgb(246, 241, 231);
   --sidebar-accent: rgb(246, 241, 231);
   --sidebar-accent-foreground: rgb(14, 10, 28);
-  --sidebar-border: rgb(180, 170, 150);
+  --sidebar-border: rgb(140, 130, 112);
   --sidebar-ring: rgb(195, 72, 10);
   --font-sans: "Rajdhani", system-ui, sans-serif;
   --font-serif: "Rajdhani", serif;
@@ -922,23 +936,23 @@
   --muted-foreground: rgb(146, 136, 102);
   --accent: rgb(0, 215, 255);
   --accent-foreground: rgb(18, 11, 6);
-  --destructive: rgb(220, 55, 45);
-  --destructive-foreground: rgb(218, 206, 182);
-  --border: rgb(46, 30, 16);
-  --input: rgb(46, 30, 16);
+  --destructive: rgb(228, 70, 58);
+  --destructive-foreground: rgb(0, 0, 0);
+  --border: rgb(128, 92, 52);
+  --input: rgb(128, 92, 52);
   --ring: rgb(208, 82, 14);
   --chart-1: rgb(208, 82, 14);
   --chart-2: rgb(0, 215, 255);
   --chart-3: rgb(255, 195, 35);
   --chart-4: rgb(128, 118, 85);
-  --chart-5: rgb(220, 30, 100);
+  --chart-5: rgb(245, 80, 140);
   --sidebar: rgb(24, 15, 8);
   --sidebar-foreground: rgb(190, 178, 155);
   --sidebar-primary: rgb(208, 82, 14);
   --sidebar-primary-foreground: rgb(218, 206, 182);
   --sidebar-accent: rgb(34, 22, 12);
   --sidebar-accent-foreground: rgb(190, 178, 155);
-  --sidebar-border: rgb(46, 30, 16);
+  --sidebar-border: rgb(128, 92, 52);
   --sidebar-ring: rgb(208, 82, 14);
   --font-sans: "Rajdhani", system-ui, sans-serif;
   --font-serif: "Rajdhani", serif;
@@ -1090,6 +1104,36 @@ body {
   overflow-x: hidden;
 }
 
+/* El portfolio es lectura, no edición: sin caret de escritura fuera de
+   formularios. Los inputs recuperan su caret para seguir editables. */
+html {
+  caret-color: transparent;
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  caret-color: auto;
+}
+
+/* Chrome decorativo no seleccionable: títulos hero, chips, badges,
+   etiquetas y controles. El cuerpo de lectura (párrafos, descripciones)
+   sigue seleccionable pero sin caret visible. */
+.hero-forge-word,
+.hero-deploy-word,
+.skill-chip,
+.project-badge,
+.project-card__meta,
+.cat-label,
+.chip-label,
+.nav-cell,
+.btn-base,
+button,
+a {
+  user-select: none;
+}
+
 * {
   scrollbar-width: none;
 }
@@ -1108,6 +1152,16 @@ input:focus-visible {
   /* Fields drop the global outline; give keyboard users an equally strong
      non-color ring that does not touch the resting appearance. */
   box-shadow: 0 0 0 2px var(--ring);
+}
+
+/* Disabled fields keep a solid, low-but-legible muted tone (no opacity
+   stacking) and refuse interaction. */
+input:disabled,
+textarea:disabled,
+select:disabled {
+  color: var(--muted-foreground);
+  border-color: var(--border);
+  cursor: not-allowed;
 }
 
 a,
@@ -1448,6 +1502,7 @@ body::after {
   text-align: center;
   line-height: 1.1;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   border-radius: var(--radius);
   @variant can-hover {
@@ -1459,20 +1514,28 @@ body::after {
   }
 }
 
-/* Solid accent fill — primary CTA */
+/* Solid accent fill — primary CTA. Resting text uses --accent-foreground so the
+   pair passes ≥4.5 in all 14 variants (verified by themes:check); hover and
+   active darken the fill instead of lightening it, so light themes (white
+   foreground) keep contrast and dark themes (dark foreground) stay passing. */
 @utility btn-primary {
   border: 1px solid var(--accent);
-  /* El acento se usa como fondo. Un tono tinta fijo conserva contraste en
-     las paletas claras, donde --accent-foreground puede ser blanco. */
-  color: rgb(8 12 28) !important;
+  color: var(--accent-foreground) !important;
   background-color: var(--accent);
   &:active {
-    background-color: color-mix(in srgb, var(--accent) 75%, white);
+    background-color: color-mix(in srgb, var(--accent) 88%, black);
     box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  &:disabled {
+    background-color: var(--muted);
+    border-color: var(--border);
+    color: var(--muted-foreground);
+    box-shadow: none;
+    cursor: not-allowed;
   }
   @variant can-hover {
     &:hover {
-      background-color: color-mix(in srgb, var(--accent) 75%, white);
+      background-color: color-mix(in srgb, var(--accent) 88%, black);
       box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 55%, transparent);
     }
   }
@@ -1485,6 +1548,11 @@ body::after {
   background-color: transparent;
   &:active {
     background-color: color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  &:disabled {
+    border-color: var(--border);
+    color: var(--muted-foreground);
+    cursor: not-allowed;
   }
   @variant can-hover {
     &:hover {
@@ -1503,6 +1571,11 @@ body::after {
     color: var(--accent-foreground);
     border-color: var(--accent);
     opacity: 1;
+  }
+  &:disabled {
+    border-color: var(--border);
+    color: var(--muted-foreground);
+    cursor: not-allowed;
   }
   @variant can-hover {
     &:hover {
@@ -1658,7 +1731,9 @@ body::after {
 .form-success__body {
   margin: 0;
   line-height: 1.7;
-  opacity: 0.55;
+  /* Solid faint token instead of opacity stacking: the ratio stays ≥4.5
+     in every theme (doom/claude light use their 78–82 % overrides). */
+  color: var(--foreground-faint);
   letter-spacing: 0.06em;
   font-size: clamp(0.75rem, 1.1vw, 0.85rem);
 }
@@ -1877,9 +1952,9 @@ body::after {
   justify-content: center;
   min-height: 1.7em;
   padding-inline: 0.5em;
-  font-size: 0.625rem;
-  font-size: clamp(0.625rem, 3.2cqi, 0.75rem);
-  font-weight: 500;
+  font-size: 0.688rem;
+  font-size: clamp(0.688rem, 3.2cqi, 0.75rem);
+  font-weight: 600;
   letter-spacing: 0.04em;
   line-height: 1;
 }

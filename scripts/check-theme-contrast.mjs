@@ -12,7 +12,14 @@ for (const match of css.matchAll(blockPattern)) {
       ([, key, value]) => [key, value],
     ),
   );
-  blocks.set(selector, { ...blocks.get(selector), ...tokens });
+  const faint = body.match(
+    /--foreground-faint:\s*color-mix\(\s*in srgb,\s*var\(--foreground\)\s*([\d.]+)%/s,
+  );
+  blocks.set(selector, {
+    ...blocks.get(selector),
+    ...tokens,
+    faintPct: faint ? Number.parseFloat(faint[1]) : undefined,
+  });
 }
 
 function luminance(rgb) {
@@ -33,6 +40,17 @@ function contrast(first, second) {
     (a, b) => b - a,
   );
   return (light + 0.05) / (dark + 0.05);
+}
+
+/** Solid mix of fg over bg at 0..1 (resolves --foreground-faint). */
+function mixForeground(foreground, background, percent) {
+  const amount = percent / 100;
+  const fg = foreground.match(/\d+/g).map(Number);
+  const bg = background.match(/\d+/g).map(Number);
+  const mixed = fg.map((value, index) =>
+    Math.round(value * amount + bg[index] * (1 - amount)),
+  );
+  return `rgb(${mixed[0]}, ${mixed[1]}, ${mixed[2]})`;
 }
 
 const root = blocks.get(":root");
@@ -67,6 +85,15 @@ const pairs = [
   ["primary", "primary-foreground"],
   ["accent", "accent-foreground"],
   ["muted", "muted-foreground"],
+  // Real text usages caught by the browser audit (H1/M1/M2/M3):
+  // easter-egg comment, badges on solid --background, cat-labels,
+  // email/decrypted/time links, nav-active/pill/B on --card,
+  // descriptions use muted-foreground ON card.
+  ["background", "chart-5"],
+  ["background", "primary"],
+  ["background", "accent"],
+  ["card", "accent"],
+  ["card", "muted-foreground"],
 ];
 const failures = [];
 
@@ -79,6 +106,35 @@ for (const [name, tokens] of variants) {
       );
     }
   }
+  // --foreground-faint resolves per variant (65 % default, per-theme
+  // overrides for doom/claude light). It backs meta labels, placeholders
+  // and the contact success line, so it must pass on both surfaces.
+  const faint = mixForeground(
+    tokens["foreground"],
+    tokens["background"],
+    tokens["faintPct"] ?? 65,
+  );
+  for (const surface of ["background", "card"]) {
+    const ratio = contrast(tokens[surface], faint);
+    if (ratio < 4.5) {
+      failures.push(
+        `${name}: ${surface}/foreground-faint is ${ratio.toFixed(2)}:1`,
+      );
+    }
+  }
+}
+
+// H2 regression guard: the primary CTA must keep a per-variant
+// foreground (var(--accent-foreground)), never a fixed dark ink that
+// goes unreadable on the mid-tone light accents (doom/matrix/
+// bladerunner/bubblegum/claude/void/cyberpunk light all < 4.5).
+const btnPrimary =
+  css.match(/@utility btn-primary \{([\s\S]*?)^\}/m)?.[1] ?? "";
+if (!/color:\s*var\(--accent-foreground\)/.test(btnPrimary)) {
+  failures.push("btn-primary: color must be var(--accent-foreground) (H2)");
+}
+if (/rgb\(8[\s,]+12[\s,]+28\)/.test(btnPrimary)) {
+  failures.push("btn-primary: fixed rgb(8 12 28) ink regressed (H2)");
 }
 
 if (failures.length > 0) {
