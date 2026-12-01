@@ -9,8 +9,11 @@ const { pages } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, "");
 ---
 
+<!-- overflow-x: clip ata la barra del indicador a la caja: si su transform
+     queda obsoleto tras un resize/orientación, se recorta en el borde en
+     vez de salirse. El eje Y sigue visible (clip no crea scroll container). -->
 <div
-  class="relative"
+  class="relative overflow-x-clip"
   style="width: var(--nav-width); height: var(--nav-height);"
 >
   <nav class="nav-panel relative flex flex-row items-center justify-center text-center w-full h-full overflow-visible">

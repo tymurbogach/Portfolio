@@ -128,6 +128,22 @@ function initSectionNav(): void {
   const initSection = sectionFromPath(window.location.pathname);
   setActiveNav(initSection, true);
 
+  // El indicador vive en el header fijo: su posición solo depende del
+  // viewport, así que se re-mide en TODAS las páginas (también sin scroll).
+  const repositionAc = new AbortController();
+  const reposition = () => positionIndicator(true);
+  window.addEventListener("resize", reposition, {
+    signal: repositionAc.signal,
+  });
+  window.addEventListener("orientationchange", reposition, {
+    signal: repositionAc.signal,
+  });
+  document.addEventListener(
+    "astro:before-preparation",
+    () => repositionAc.abort(),
+    { once: true },
+  );
+
   const scrollEl = document.getElementById("content-scroll");
   if (!scrollEl) return; // page without a scrollable DualMain — active link is already set
 
