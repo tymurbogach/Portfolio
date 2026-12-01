@@ -44,11 +44,7 @@ function alignInk(row: HTMLElement) {
   row.style.marginRight = `${(-b.right).toFixed(2)}px`;
 }
 
-function fitCard(
-  card: HTMLElement,
-  lockup: HTMLElement,
-  rows: HTMLElement[],
-) {
+function fitCard(card: HTMLElement, lockup: HTMLElement, rows: HTMLElement[]) {
   let font = parseFloat(getComputedStyle(lockup).fontSize);
   if (!Number.isFinite(font) || font <= 0) return;
   for (let i = 0; i < MAX_ITER && font > MIN_FONT_PX; i++) {
@@ -61,11 +57,7 @@ function fitCard(
       // right edge is whichever reaches further. On the left, the ink
       // margins already widen the box itself, so the box covers it.
       const extent = Math.max(box.right, box.left + row.scrollWidth);
-      need = Math.max(
-        need,
-        extent - cardRect.left,
-        cardRect.right - box.left,
-      );
+      need = Math.max(need, extent - cardRect.left, cardRect.right - box.left);
     }
     if (need <= cardRect.width) return;
     font = Math.max(MIN_FONT_PX, (font * cardRect.width) / need);
