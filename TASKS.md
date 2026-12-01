@@ -19,6 +19,7 @@
 - Existing local changes: F05 commitada (`dced207`); F06 con código sin commitear (borde condicionado) + reparación de snapshots en curso.
 - Corrección del usuario (2026-12-01, manda sobre F05): el negro va fuera, en el `body` completo; dentro (donde sale el dual layout y el layout en móvil) va el color de tema de antes, pero liso, sin degradado ni efecto raro. F05 pintó también el interior de negro: se corrige en F07.
 - Nuevo (2026-12-01): falta la raya superior del footer (social) que separa del main en móvil. Al retirar el borde del marco (F06), la regla `footer .nav-panel { border-top: none; }` deja al footer sin línea superior. Se corrige en F08.
+- Nuevo (2026-12-01): títulos de pestaña `Home — Tymur Bogach`: el em dash se lee como `--` y la página va primero. Decisión: `Tymur Bogach | Página` (marca primero, visible en pestañas recortadas; `|` inequívoco; único por URL; `og:`/`twitter:` heredan `pageTitle`). Se aplica en F09.
 - Required test capabilities: `npm run check`, `npm run build`, `npm run format:check`, `npm run test`, `npm run themes:check`, `npm run test:visual`. Verificación visual final del usuario en `npm run dev`.
 - Model family limits: una sola familia de modelos disponible; se usaron sesiones frescas separadas para `explora` y `critica`.
 
@@ -80,16 +81,17 @@ npx astro sync && npm run dev  # verificación manual del usuario
 
 ## 7. Phase plan
 
-| Phase | Title                                        | Status      |
-| ----- | -------------------------------------------- | ----------- |
-| F01   | Split verbatim Sidebar + ContentPanel        | Completada  |
-| F02   | Voladizo coordinado                          | Cancelada   |
-| F03   | Alinear y centrar ambas columnas             | In progress |
-| F04   | Decisión de alcance + auditoría de contraste | Completada  |
-| F05   | Main negro plano + fades realineados         | Completada  |
-| F06   | Sin bordes del main en móvil                 | Completada  |
-| F07   | Negro fuera (body) + interior tema liso      | Completada  |
-| F08   | Raya superior del footer en móvil            | Completada  |
+| Phase | Title                                        | Status                 |
+| ----- | -------------------------------------------- | ---------------------- |
+| F01   | Split verbatim Sidebar + ContentPanel        | Completada             |
+| F02   | Voladizo coordinado                          | Cancelada              |
+| F03   | Alinear y centrar ambas columnas             | In progress            |
+| F04   | Decisión de alcance + auditoría de contraste | Completada             |
+| F05   | Main negro plano + fades realineados         | Completada             |
+| F06   | Sin bordes del main en móvil                 | Completada             |
+| F07   | Negro fuera (body) + interior tema liso      | Completada             |
+| F08   | Raya superior del footer en móvil            | Completada             |
+| F09   | Títulos `Nombre                              | Página` en las 6 rutas | Pending |
 
 ### F03: Alinear y centrar ambas columnas
 
@@ -233,6 +235,22 @@ npx astro sync && npm run dev  # verificación manual del usuario
 - Risks: la regla anti-duplicado existe por un apilado concreto; si aparece doble línea en algún ancho, acotar por `:first-child` o por breakpoint en vez de borrarla.
 - Status: Completada
 
+### F09: Títulos `Nombre | Página` en las 6 rutas
+
+- Objective: las pestañas pasan de `Home — Tymur Bogach` a `Tymur Bogach | Home` (marca primero, `|` inequívoco). `og:title` y `twitter:title` heredan `pageTitle`, así que un solo cambio lo cubre todo.
+- Tasks:
+  - [ ] Cambiar `pageTitle` en `src/layouts/Layout.astro:46` a `` `${site.name} | ${title}` ``.
+  - [ ] Verificar las 6 rutas (`/`, `/about`, `/resume`, `/projects`, `/contact`, `/privacy`) por contenido servido: `<title>`, `og:title` y `twitter:title`.
+- Dependencies: ninguna.
+- Acceptance criteria:
+  - [ ] Las 6 rutas sirven `Tymur Bogach | {Home, About, Resume, Projects, Contact, Privacy Policy}` en `<title>`, `og:title` y `twitter:title`.
+  - [ ] Puerta compartida verde. Sin cambios visuales (el `<title>` no sale en capturas; no requiere regenerar snapshots).
+- Required tests: `npm run check`, `npm run build`, `npx prettier --check` en archivos tocados + verificación de títulos por contenido.
+- Test evidence: pendiente.
+- Files changed: `src/layouts/Layout.astro`.
+- Risks: ninguno; cambio de una línea con triple verificación (title + og + twitter).
+- Status: Pending
+
 ## 8. Completed phases
 
 | Phase | Outcome                                              | Verification                                                   | Commit                                                                  |
@@ -246,6 +264,6 @@ npx astro sync && npm run dev  # verificación manual del usuario
 
 ## 9. Recommended next action
 
-- Next phase: ninguna (verificación del usuario en http://localhost:4321: F03 + F05–F08; después push/deploy solo con visto bueno).
+- Next phase: F09 — títulos `Nombre | Página`; después reanudar puertas de deploy + push + deploy.
 - Resume command: none
 - Recommended effort: low
