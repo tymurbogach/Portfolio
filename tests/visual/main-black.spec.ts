@@ -239,6 +239,88 @@ test("privacy frame matches the theme without fades", async ({ page }) => {
   }
 });
 
+test("F08 footer top border returns in <60rem", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  for (const width of [390, 768]) {
+    await page.setViewportSize({ width, height: 900 });
+    const measured = await page.evaluate(() => {
+      const footer = document.querySelector<HTMLElement>("body > footer");
+      const header = document.querySelector<HTMLElement>("body > header");
+      if (!footer || !header) throw new Error("Mobile chrome is missing");
+      const footerPanels = Array.from(
+        footer.querySelectorAll<HTMLElement>(".nav-panel"),
+      );
+      if (footerPanels.length === 0)
+        throw new Error("Footer nav-panel is missing");
+      const footerStyle = getComputedStyle(footerPanels[0]);
+      // Resuelve var(--border) a rgb computable para comparar el color.
+      const probe = document.createElement("div");
+      probe.style.cssText = "position:absolute;border:1px solid var(--border);";
+      document.body.appendChild(probe);
+      const expectedBorder = getComputedStyle(probe).borderTopColor;
+      probe.remove();
+      const nameCard = header.querySelector<HTMLElement>("div.nav-panel");
+      const nav = header.querySelector<HTMLElement>("nav.nav-panel");
+      if (!nameCard || !nav) throw new Error("Header panels are missing");
+      return {
+        footerCount: footerPanels.length,
+        footerTop: footerStyle.borderTopWidth,
+        footerTopColor: footerStyle.borderTopColor,
+        footerBottom: footerStyle.borderBottomWidth,
+        expectedBorder,
+        headerTop: getComputedStyle(nameCard).borderTopWidth,
+        navTop: getComputedStyle(nav).borderTopWidth,
+        headerDisplay: getComputedStyle(header).display,
+        footerDisplay: getComputedStyle(footer).display,
+      };
+    });
+    const label = `F08 at ${width}px`;
+    // Sin líneas dobles: el footer monta un solo nav-panel.
+    expect(measured.footerCount, `${label}: single footer panel`).toBe(1);
+    expect(measured.footerTop, `${label}: footer border-top`).toBe("1px");
+    expect(measured.footerTopColor, `${label}: footer border color`).toBe(
+      measured.expectedBorder,
+    );
+    // El borde inferior queda contra el borde de pantalla.
+    expect(measured.footerBottom, `${label}: footer border-bottom`).toBe("1px");
+    // Header intacto: NameCard siempre con top; el nav lo pierde solo bajo
+    // 30rem por el apilado vertical (regla max-29.9375rem sin tocar).
+    expect(measured.headerTop, `${label}: header top`).toBe("1px");
+    expect(measured.navTop, `${label}: header nav top`).toBe(
+      width < 479 ? "0px" : "1px",
+    );
+    expect(measured.headerDisplay, `${label}: header visible`).not.toBe("none");
+    expect(measured.footerDisplay, `${label}: footer visible`).not.toBe("none");
+  }
+
+  // Desktop intacto: marco F06/F07 con borde y chrome desktop sin cambios.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const desktop = await page.evaluate(() => {
+    const frame = document.querySelector<HTMLElement>("main.main-layout > div");
+    if (!frame) throw new Error("Main frame is missing");
+    const footer = document.querySelector<HTMLElement>("body > footer");
+    if (!footer) throw new Error("Mobile chrome is missing");
+    const socialPanel = document
+      .querySelector<HTMLElement>(
+        'body > div.fixed .nav-panel a[target="_blank"]',
+      )
+      ?.closest<HTMLElement>(".nav-panel");
+    if (!socialPanel) throw new Error("Desktop social panel is missing");
+    const socialStyle = getComputedStyle(socialPanel);
+    return {
+      frameBorder: getComputedStyle(frame).borderTopWidth,
+      footerDisplay: getComputedStyle(footer).display,
+      socialTop: socialStyle.borderTopWidth,
+      socialBottom: socialStyle.borderBottomWidth,
+    };
+  });
+  expect(desktop.frameBorder, "F08 desktop: frame border").toBe("1px");
+  expect(desktop.footerDisplay, "F08 desktop: footer hidden").toBe("none");
+  expect(desktop.socialTop, "F08 desktop: social top").toBe("1px");
+  expect(desktop.socialBottom, "F08 desktop: social bottom").toBe("1px");
+});
+
 test("F06 frame border only at >=60rem", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
 

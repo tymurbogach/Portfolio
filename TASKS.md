@@ -89,7 +89,7 @@ npx astro sync && npm run dev  # verificación manual del usuario
 | F05   | Main negro plano + fades realineados         | Completada  |
 | F06   | Sin bordes del main en móvil                 | Completada  |
 | F07   | Negro fuera (body) + interior tema liso      | Completada  |
-| F08   | Raya superior del footer en móvil            | Pending     |
+| F08   | Raya superior del footer en móvil            | Completada  |
 
 ### F03: Alinear y centrar ambas columnas
 
@@ -228,10 +228,10 @@ npx astro sync && npm run dev  # verificación manual del usuario
   - [ ] Sin líneas dobles: el footer monta un solo `nav-panel`; header y chrome desktop intactos.
   - [ ] Puerta compartida verde; `test:visual` completa verde.
 - Required tests: `npm run check`, `npm run build`, `npm run format:check`, `npm run test:visual`.
-- Test evidence: pendiente.
+- Test evidence: writer `check` 0, `build` Complete, `prettier` OK, visual 36/36, vitest 37/37; raya verificada por píxeles (fila del footer `rgb(46,30,16)` = `var(--border)`). Orquestador: `check` 0, `build` 0, `prettier` 0, visual completa 36/36 (logs `/tmp/opencode/F08-gate-orch/`). Revisión: VERDICT OK (F06 intacto tras la restauración; solo hallazgo menor no bloqueante: borde exacto a 960px sin medir).
 - Files changed: `src/styles/global.css` (y `src/components/layout/Footer.astro` solo si hace falta), `tests/visual/main-black.spec.ts` + snapshots mobile/tablet.
 - Risks: la regla anti-duplicado existe por un apilado concreto; si aparece doble línea en algún ancho, acotar por `:first-child` o por breakpoint en vez de borrarla.
-- Status: Pending
+- Status: Completada
 
 ## 8. Completed phases
 
@@ -242,9 +242,10 @@ npx astro sync && npm run dev  # verificación manual del usuario
 | F05   | Marco exterior negro en oscuros + fades a --main-bg  | check/build/prettier/themes OK, spec 3/3, revisión OK          | feat(layout): F05 pinta el marco exterior de negro en modos oscuros     |
 | F06   | Borde del marco solo desde 60rem + snapshots routes  | check/build/prettier/themes OK, visual 35/35, revisión OK      | feat(layout): F06 retira el borde del marco bajo 60rem                  |
 | F07   | Body negro total + interior tema liso, fades al tema | check/build/prettier/themes/unit OK, visual 35/35, revisión OK | feat(layout): F07 deja el body negro y el interior en el color del tema |
+| F08   | Raya superior 1px del footer solo en móvil           | check/build/prettier OK, visual 36/36, revisión OK             | feat(layout): F08 devuelve la raya superior al footer en móvil          |
 
 ## 9. Recommended next action
 
-- Next phase: F08 — raya superior del footer en móvil.
+- Next phase: ninguna (verificación del usuario en http://localhost:4321: F03 + F05–F08; después push/deploy solo con visto bueno).
 - Resume command: none
 - Recommended effort: low

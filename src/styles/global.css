@@ -1036,9 +1036,15 @@
   }
 }
 
-/* Stacked nav-panel → remove duplicate borders */
-footer .nav-panel {
-  border-top: none;
+/* Stacked nav-panel → remove duplicate borders.
+   El footer solo monta un nav-panel (Footer + SocialLinks): su regla evita
+   la doble línea contra el borde inferior del marco, que existe solo en
+   >=60rem (F06). Bajo 60rem el marco no dibuja borde y el footer necesita
+   su border-top de 1px como separación del main. */
+@media (min-width: 60rem) {
+  footer .nav-panel {
+    border-top: none;
+  }
 }
 @media (max-width: 29.9375rem) {
   header nav.nav-panel {
