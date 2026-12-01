@@ -16,7 +16,8 @@
 - Historia: F01-grid (`6b6161d`) y el intento de voladizo F02 cambiaron la geometría; el usuario lo rechazó y se revirtió `src/` al original como split verbatim. F02 cancelada.
 - Git branch: `master`, limpio (`git status --short` vacío), base `a037e36`. Últimos commits de marca (`a037e36`, `4bd0eea`, `996ddf8`); sin cambios locales pendientes.
 - Last review: debate del plan nuevo (ciego + R1 + R2) con `critica`. R2: 11 findings R1 cerrados, sin bloqueantes ni mayores nuevos; 5 minors nuevos incorporados al plan.
-- Existing local changes: ninguna.
+- Existing local changes: F05 commitada (`dced207`); F06 con código sin commitear (borde condicionado) + reparación de snapshots en curso.
+- Corrección del usuario (2026-12-01, manda sobre F05): el negro va fuera, en el `body` completo; dentro (donde sale el dual layout y el layout en móvil) va el color de tema de antes, pero liso, sin degradado ni efecto raro. F05 pintó también el interior de negro: se corrige en F07.
 - Required test capabilities: `npm run check`, `npm run build`, `npm run format:check`, `npm run test`, `npm run themes:check`, `npm run test:visual`. Verificación visual final del usuario en `npm run dev`.
 - Model family limits: una sola familia de modelos disponible; se usaron sesiones frescas separadas para `explora` y `critica`.
 
@@ -85,7 +86,8 @@ npx astro sync && npm run dev  # verificación manual del usuario
 | F03   | Alinear y centrar ambas columnas             | In progress |
 | F04   | Decisión de alcance + auditoría de contraste | Completada  |
 | F05   | Main negro plano + fades realineados         | Completada  |
-| F06   | Sin bordes del main en móvil                 | Pending     |
+| F06   | Sin bordes del main en móvil                 | Completada  |
+| F07   | Negro fuera (body) + interior tema liso      | Pending     |
 
 ### F03: Alinear y centrar ambas columnas
 
@@ -168,32 +170,59 @@ npx astro sync && npm run dev  # verificación manual del usuario
 
 - Objective: bajo 60rem el marco no dibuja borde; la separación la dan header/nav arriba y footer/social abajo. En ≥60rem conserva el marco con borde.
 - Tasks:
-  - [ ] Condicionar `border` del `div.atmosphere` (`Layout.astro:210`) a `laptop:` + `laptop-scaled:` (cero por defecto).
-  - [ ] Verificar huecos `top/bottom` del `main` (`Layout.astro:200-206`); no tocar `nav-panel` (`global.css:1347-1365`).
-  - [ ] Confirmar padding rama no-dual (`Layout.astro:218-224`) sin filo de fondo distinto.
-  - [ ] Verificar fórmula `--sidebar-width` (`global.css:36-38`, `-1px` global) en 3 bandas (<60, 60–80, ≥80); desalineación ≤1px.
+  - [x] Condicionar `border` del `div.atmosphere` (`Layout.astro:210`) a `laptop:` + `laptop-scaled:` (cero por defecto).
+  - [x] Verificar huecos `top/bottom` del `main` (`Layout.astro:200-206`); no tocar `nav-panel` (`global.css:1347-1365`).
+  - [x] Confirmar padding rama no-dual (`Layout.astro:218-224`) sin filo de fondo distinto.
+  - [x] Verificar fórmula `--sidebar-width` (`global.css:36-38`, `-1px` global) en 3 bandas (<60, 60–80, ≥80); desalineación ≤1px.
+  - [x] Regenerar snapshots `routes.spec.ts` obsoletos (10 mobile/tablet por F06 + 6 desktop por deriva F05).
 - Dependencies: F04 (matriz de fondo). Coordina con F03.
 - Acceptance criteria:
-  - [ ] Computado `border-width` `.atmosphere` == 0 en <60rem y == 1px en ≥60rem (medir 390/768/1024/1440).
-  - [ ] Sin overflow horizontal ni salto de layout >1px en esos anchos.
-  - [ ] Header/nav y footer/social conservan su separación (`nav-panel` intacto; capturas antes/después).
-  - [ ] Puerta compartida + `test:visual` en verde.
+  - [x] Computado `border-width` `.atmosphere` == 0 en <60rem y == 1px en ≥60rem (medido 390/768/1024/1440).
+  - [x] Sin overflow horizontal ni salto de layout >1px en esos anchos.
+  - [x] Header/nav y footer/social conservan su separación (`nav-panel` intacto).
+  - [ ] Puerta compartida + `test:visual` en verde (verificación del orquestador + revisión pendientes).
 - Required tests: `npm run check`, `npm run build`, `npm run format:check`, `npm run test:visual`.
-- Test evidence: pendiente.
-- Files changed: `src/layouts/Layout.astro`, `tests/visual/main-black.spec.ts` o extensión aplicable.
+- Test evidence: writer `check` 0, `build` Complete, `prettier` verde, spec F06 4/4; reparación: update snapshots routes (16) + suite completa 35/35. Orquestador: `check` 0, `build` 0, `prettier` 0, `themes:check` 0 (14 variantes), visual completa 35/35 (logs `/tmp/opencode/F06-gate-orch/`). Revisión: VERDICT OK (`/tmp/opencode/F06-revision.md`).
+- Files changed: `src/layouts/Layout.astro`, `tests/visual/main-black.spec.ts`, snapshots `tests/visual/routes.spec.ts`.
 - Risks: tocar `nav-panel` por error (es chrome, no main); banda `laptop-scaled` 60–80rem quedaría sin borde si el corte fuese 80rem.
+- Status: Completada
+
+### F07: Negro fuera (body completo) + interior tema liso
+
+- Objective: corrección del usuario sobre F05 — el negro va fuera, en el `body` completo (las 14 variantes); dentro (marco `.atmosphere` + contenido dual y no-dual, desktop y móvil) va el color de tema de antes, pero liso: sin radiales, sin viñeta, sin efecto raro. Se mantienen los fades de scroll y el borde según F06.
+- Tasks:
+  - [ ] `body` (`Layout.astro:142`) a negro `#000` en las 14 variantes (vía un único `--main-bg: #000` global o literal justificado; eliminar los 14 overrides por variante de F05).
+  - [ ] Marco `.atmosphere` de vuelta a `bg-[var(--background)]`; conserva el borde condicionado de F06.
+  - [ ] Fades de `ContentPanel.astro` de vuelta a `from-[var(--background)]` (revertir F05).
+  - [ ] `scripts/check-theme-contrast.mjs`: retirar los pares `main-bg/*` de F05 (vuelve a los 5 pares originales; ningún texto va sobre el body negro).
+  - [ ] Actualizar `tests/visual/main-black.spec.ts`: body == `#000` siempre; marco == `background` de tema; fades con origen == `background`; conservar las aserciones F06 de borde/separación/no-dual.
+  - [ ] Regenerar snapshots `routes.spec.ts` obsoletos y dejar la suite completa en verde.
+  - [ ] `theme-color #000`: mantener. Grano: mantener. Tokens de texto: sin cambios.
+- Dependencies: F05, F06. Bloqueada hasta commitear F06 (un writer cada vez en el worktree).
+- Acceptance criteria:
+  - [ ] Computado `background-color` del `body` == `rgb(0, 0, 0)` en 14 variantes × 390/768/1024/1440.
+  - [ ] Computado `background-color` del marco == `background` de tema, `background-image: none`, viñeta `none`, en las 14 variantes.
+  - [ ] Fades en home + resume (ambas `dual=true`, scroll arriba/mitad/abajo) con origen == `background` de tema y tamaños intactos.
+  - [ ] Borde F06 intacto: 0 en <60rem, 1px en ≥60rem.
+  - [ ] Sin `@utility atmosphere` ni `--atmosphere-` en `src/` (solo se admite el comentario histórico de `--sidebar-width`); un único `--main-bg #000` global o ninguna mención.
+  - [ ] `themes:check` verde (pares originales); puerta compartida verde; `test:visual` completa verde.
+- Required tests: `npm run check`, `npm run build`, `npm run format:check`, `npm run themes:check`, `npm run test:visual`.
+- Test evidence: pendiente.
+- Files changed: `src/layouts/Layout.astro`, `src/styles/global.css`, `src/components/layout/ContentPanel.astro`, `scripts/check-theme-contrast.mjs`, `tests/visual/main-black.spec.ts` + snapshots `routes.spec.ts`.
+- Risks: en modos claros el exterior negro contrasta con el marco claro (es lo pedido: "oscuro lo de fuera"); `theme-color` negro en claros (aceptado, acompaña al body).
 - Status: Pending
 
 ## 8. Completed phases
 
-| Phase | Outcome                                             | Verification                                          | Commit                                                              |
-| ----- | --------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------- |
-| F01   | Split verbatim, sin cambios visuales                | check 0 errores, build Complete, prettier OK          | `cd429ab`                                                           |
-| F04   | Alcance solo-oscuros + matriz 14 variantes          | explora F04 + prettier OK, decisión aprobada          | feat(layout): decide marco exterior negro solo en modos oscuros     |
-| F05   | Marco exterior negro en oscuros + fades a --main-bg | check/build/prettier/themes OK, spec 3/3, revisión OK | feat(layout): F05 pinta el marco exterior de negro en modos oscuros |
+| Phase | Outcome                                             | Verification                                              | Commit                                                              |
+| ----- | --------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------- |
+| F01   | Split verbatim, sin cambios visuales                | check 0 errores, build Complete, prettier OK              | `cd429ab`                                                           |
+| F04   | Alcance solo-oscuros + matriz 14 variantes          | explora F04 + prettier OK, decisión aprobada              | feat(layout): decide marco exterior negro solo en modos oscuros     |
+| F05   | Marco exterior negro en oscuros + fades a --main-bg | check/build/prettier/themes OK, spec 3/3, revisión OK     | feat(layout): F05 pinta el marco exterior de negro en modos oscuros |
+| F06   | Borde del marco solo desde 60rem + snapshots routes | check/build/prettier/themes OK, visual 35/35, revisión OK | feat(layout): F06 retira el borde del marco bajo 60rem              |
 
 ## 9. Recommended next action
 
-- Next phase: F06 — sin bordes del main en móvil (corte en 60rem).
+- Next phase: F07 — negro fuera (body completo) + interior tema liso.
 - Resume command: none
-- Recommended effort: low
+- Recommended effort: medium

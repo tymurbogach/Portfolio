@@ -211,7 +211,152 @@ test("privacy frame matches the matrix without fades", async ({ page }) => {
         expect(measured.bodyBg, `${label}: body bg`).toBe(expected);
         expect(measured.frameImage, `${label}: background-image`).toBe("none");
         expect(measured.frameShadow, `${label}: box-shadow`).toBe("none");
+        // F06: non-dual padding keeps content off the frame edge with no
+        // distinct background seam (inner has no own bg or border).
+        const inner = await page.evaluate(() => {
+          const frame = document.querySelector<HTMLElement>(
+            "main.main-layout > div",
+          );
+          if (!frame) throw new Error("Main frame is missing");
+          const pane = frame.firstElementChild;
+          if (!(pane instanceof HTMLElement))
+            throw new Error("Non-dual pane is missing");
+          const paneStyle = getComputedStyle(pane);
+          return {
+            paddingTop: Number.parseFloat(paneStyle.paddingTop),
+            paneBg: paneStyle.backgroundColor,
+            paneBorder: paneStyle.borderTopWidth,
+          };
+        });
+        expect(inner.paddingTop, `${label}: non-dual padding`).toBeGreaterThan(
+          0,
+        );
+        expect(inner.paneBg, `${label}: non-dual bg seam`).toBe(
+          "rgba(0, 0, 0, 0)",
+        );
+        expect(inner.paneBorder, `${label}: non-dual border`).toBe("0px");
       }
+    }
+  }
+});
+
+test("F06 frame border only at >=60rem", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  const cases = [
+    { width: 390, border: "0px", chrome: "mobile" },
+    { width: 768, border: "0px", chrome: "mobile" },
+    { width: 1024, border: "1px", chrome: "desktop" },
+    { width: 1440, border: "1px", chrome: "desktop" },
+  ] as const;
+
+  for (const { width, border, chrome } of cases) {
+    await page.setViewportSize({ width, height: 900 });
+    const measured = await page.evaluate(() => {
+      const frame = document.querySelector<HTMLElement>(
+        "main.main-layout > div",
+      );
+      if (!frame) throw new Error("Main frame is missing");
+      const frameStyle = getComputedStyle(frame);
+      const header = document.querySelector<HTMLElement>("body > header");
+      const footer = document.querySelector<HTMLElement>("body > footer");
+      if (!header || !footer) throw new Error("Mobile chrome is missing");
+      const headerPanel = header.querySelector<HTMLElement>(".nav-panel");
+      const footerPanel = footer.querySelector<HTMLElement>(".nav-panel");
+      if (!headerPanel || !footerPanel)
+        throw new Error("nav-panel chrome is missing");
+      const headerPanelStyle = getComputedStyle(headerPanel);
+      const sidebar = document.querySelector<HTMLElement>(".dual-sidebar");
+      const contentPanel =
+        document.querySelector<HTMLElement>(".content-panel");
+      const nameCardPanel = document
+        .querySelector<HTMLElement>("body > div.fixed .nav-panel h1")
+        ?.closest<HTMLElement>(".nav-panel");
+      const socialPanel = document
+        .querySelector<HTMLElement>(
+          'body > div.fixed .nav-panel a[target="_blank"]',
+        )
+        ?.closest<HTMLElement>(".nav-panel");
+      return {
+        borderTop: frameStyle.borderTopWidth,
+        borderRight: frameStyle.borderRightWidth,
+        borderBottom: frameStyle.borderBottomWidth,
+        borderLeft: frameStyle.borderLeftWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+        viewportWidth: window.innerWidth,
+        headerTop: header.getBoundingClientRect().top,
+        headerBottom: header.getBoundingClientRect().bottom,
+        headerHeight: header.getBoundingClientRect().height,
+        footerTop: footer.getBoundingClientRect().top,
+        footerHeight: footer.getBoundingClientRect().height,
+        mainTop: document
+          .querySelector<HTMLElement>("main.main-layout")!
+          .getBoundingClientRect().top,
+        headerDisplay: getComputedStyle(header).display,
+        footerDisplay: getComputedStyle(footer).display,
+        // nav-panel intact: 1px top/bottom, 0px left/right, no radius.
+        panelBorderTop: headerPanelStyle.borderTopWidth,
+        panelBorderLeft: headerPanelStyle.borderLeftWidth,
+        panelRadius: headerPanelStyle.borderRadius,
+        nameRight: nameCardPanel?.getBoundingClientRect().right ?? null,
+        socialRight: socialPanel?.getBoundingClientRect().right ?? null,
+        sidebarRight: sidebar?.getBoundingClientRect().right ?? null,
+        seam:
+          sidebar && contentPanel
+            ? contentPanel.getBoundingClientRect().left -
+              sidebar.getBoundingClientRect().right
+            : null,
+      };
+    });
+    const label = `F06 at ${width}px`;
+    expect(measured.borderTop, `${label}: border-top`).toBe(border);
+    expect(measured.borderRight, `${label}: border-right`).toBe(border);
+    expect(measured.borderBottom, `${label}: border-bottom`).toBe(border);
+    expect(measured.borderLeft, `${label}: border-left`).toBe(border);
+    expect(
+      measured.scrollWidth,
+      `${label}: no horizontal overflow`,
+    ).toBeLessThanOrEqual(measured.viewportWidth + 1);
+    // nav-panel chrome untouched on every band.
+    expect(measured.panelBorderTop, `${label}: nav-panel top`).toBe("1px");
+    expect(measured.panelBorderLeft, `${label}: nav-panel left`).toBe("0px");
+    expect(measured.panelRadius, `${label}: nav-panel radius`).toBe("0px");
+    if (chrome === "mobile") {
+      // Separation comes from the fixed header/footer, not the frame.
+      expect(measured.headerDisplay, `${label}: header visible`).not.toBe(
+        "none",
+      );
+      expect(measured.footerDisplay, `${label}: footer visible`).not.toBe(
+        "none",
+      );
+      expect(measured.headerHeight, `${label}: header height`).toBeGreaterThan(
+        0,
+      );
+      expect(measured.footerHeight, `${label}: footer height`).toBeGreaterThan(
+        0,
+      );
+      expect(
+        measured.mainTop,
+        `${label}: main below header`,
+      ).toBeGreaterThanOrEqual(measured.headerBottom - 1);
+      expect(measured.footerTop, `${label}: footer below main`).toBeGreaterThan(
+        measured.mainTop,
+      );
+    } else {
+      // --sidebar-width formula holds in both desktop bands (60-80, >=80).
+      expect(measured.nameRight, `${label}: nameCard edge`).not.toBeNull();
+      expect(
+        Math.abs(measured.nameRight! - measured.sidebarRight!),
+        `${label}: nameCard to sidebar`,
+      ).toBeLessThanOrEqual(1);
+      expect(
+        Math.abs(measured.socialRight! - measured.sidebarRight!),
+        `${label}: socials to sidebar`,
+      ).toBeLessThanOrEqual(1);
+      expect(
+        Math.abs(measured.seam!),
+        `${label}: column seam`,
+      ).toBeLessThanOrEqual(1);
     }
   }
 });
