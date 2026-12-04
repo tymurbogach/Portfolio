@@ -21,28 +21,31 @@ const {
       <span class="hero-theme-controls">
         <button
           id="color-theme-btn"
-          class="hero-theme-button font-chrome inline-flex items-center border border-[var(--border)]
-                 bg-[var(--card)] px-2 py-1 text-[0.62rem] font-bold tracking-[0.18em]
-                 uppercase text-[var(--accent)] transition-[background-color,border-color,color]
-                 can-hover:hover:opacity-100 active:opacity-100"
+          class="hero-theme-button font-chrome inline-flex h-6 items-center justify-center border border-[var(--border)]
+                 bg-[var(--card)] px-2 text-[0.6875rem] font-bold tracking-[0.18em]
+                 uppercase leading-none text-[var(--accent)] transition-[background-color,border-color,color]
+                 can-hover:hover:bg-[var(--accent-subtle)] can-hover:hover:border-[var(--accent)]
+                 can-hover:hover:underline can-hover:hover:underline-offset-2"
           title="Switch color theme"
           aria-label="Switch color theme"
           type="button"
         >
-          <span id="theme-name-label">CYBER</span>
+          <span id="theme-name-label" class="translate-x-[0.09em] leading-none">
+            CYBER
+          </span>
         </button>
         <button
           id="theme-toggle"
-          class="hero-theme-button inline-flex items-center justify-center border border-[var(--border)]
-                 bg-[var(--card)] p-1 text-[var(--accent)] transition-[background-color,border-color,color]
-                 can-hover:hover:opacity-100 active:opacity-100"
+          class="hero-theme-button inline-flex h-6 w-6 items-center justify-center border border-[var(--border)]
+                 bg-[var(--card)] text-[var(--accent)] transition-[background-color,border-color,color]
+                 can-hover:hover:bg-[var(--accent-subtle)] can-hover:hover:border-[var(--accent)]"
           title="Toggle dark/light mode"
           aria-label="Toggle dark/light mode"
           type="button"
         >
           <svg
             id="icon-dark"
-            class="size-3"
+            class="size-3 shrink-0"
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="none"
@@ -56,7 +59,7 @@ const {
           </svg>
           <svg
             id="icon-light"
-            class="size-3"
+            class="size-3 shrink-0"
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="none"

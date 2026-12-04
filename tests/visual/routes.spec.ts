@@ -45,17 +45,18 @@ for (const viewport of viewports) {
         }
       });
 
-      // Tolerancia anti-ruido: el runner de CI renderiza fuentes con
-      // diferencias de 4-10 px frente a local; una regresión real mueve
-      // decenas de miles. Falla solo si supera AMBOS umbrales.
+      // Tolerancia anti-ruido: el runner de CI (Ubuntu) renderiza fuentes con
+      // diferencias de ~100-220 px frente a local (Arch); una regresión real
+      // mueve decenas de miles. 500 px / 0.005 deja 2x de margen al ruido y
+      // sigue cazando cualquier cambio visual de verdad.
       await expect(page).toHaveScreenshot(
         `${route === "/" ? "home" : route.slice(1)}-${viewport.name}.png`,
         {
           animations: "disabled",
           caret: "hide",
           fullPage: true,
-          maxDiffPixels: 100,
-          maxDiffPixelRatio: 0.002,
+          maxDiffPixels: 500,
+          maxDiffPixelRatio: 0.005,
         },
       );
 
