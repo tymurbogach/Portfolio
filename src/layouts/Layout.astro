@@ -145,9 +145,12 @@ const THEME_COLOR = "#000";
          ensucia la capa raíz entera y hay que re-rasterizar el viewport completo
          en cada frame: en móvil eso es lo que hacía que el scroll fuera a
          trompicones. `overflow: clip` acota la capa y `overflow-clip-margin`
-         deja sitio para las sombras del nav-panel y el scale del hover. -->
+         deja sitio para las sombras del nav-panel y el scale del hover.
+         El header/footer van a 1px del borde (top-px/bottom-px): un filete de
+         1px justo en el borde del viewport lo redondea Chrome a nada en
+         ciertos DPR/zoom y la línea superior desaparecía solo ahí. -->
     <header
-      class="block laptop:hidden laptop-scaled:hidden fixed top-0 left-0 w-full z-30
+      class="block laptop:hidden laptop-scaled:hidden fixed top-px left-0 w-full z-30
              [will-change:transform] [overflow:clip] [overflow-clip-margin:24px]
              shadow-[0_2px_24px_color-mix(in_srgb,var(--accent)_8%,transparent)]"
     >
@@ -155,7 +158,7 @@ const THEME_COLOR = "#000";
     </header>
 
     <footer
-      class="block laptop:hidden laptop-scaled:hidden fixed bottom-0 left-0 w-full z-30
+      class="block laptop:hidden laptop-scaled:hidden fixed bottom-px left-0 w-full z-30
              shadow-[0_-2px_24px_color-mix(in_srgb,var(--accent)_8%,transparent)]"
     >
       <Footer links={socialLinks} />
