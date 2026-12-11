@@ -25,29 +25,26 @@ const roleChars = [...role.trim().toUpperCase()];
   >
     <!--
       Brand lockup (Figma "Lockup"). 1em = name font size.
+      The mark is the A7a pattern, strokes only; its colour follows the theme.
       The text column is exactly as tall as the sello: the name cap-height
       touches the top edge, the role baseline touches the bottom edge.
       Fonts and colours come from the active theme variables.
     -->
     <div class="lockup">
-      <svg class="sello" viewBox="0 0 100 100" aria-hidden="true">
-        <rect
-          class="fill-[var(--accent)] can-hover:group-hover:fill-[var(--accent-foreground)]"
-          width="100"
-          height="100"
-          rx="14"
-        ></rect>
+      <svg class="sello" viewBox="56 56 288 288" aria-hidden="true">
         <g
-          class="stroke-[var(--accent-foreground)] can-hover:group-hover:stroke-[var(--accent)]"
+          class="stroke-[var(--accent)] can-hover:group-hover:stroke-current"
           fill="none"
-          stroke-width="3.4"
           stroke-linejoin="miter"
         >
-          <path d="M30.48 25.7V74.3"></path>
-          <path d="M12.48 25.7H26.28"></path>
-          <path d="M34.68 25.7H48.48"></path>
-          <path d="M62.18 25.7H55.18V74.3H62.18"></path>
-          <path d="M67.18 25.7H73.18A11.66 11.66 0 0 1 73.18 49.03H67.18M67.18 49.03H73.18A12.64 12.64 0 0 1 73.18 74.3H67.18"></path>
+          <path d="M56,61 H339 V256" stroke-width="10"></path>
+          <path d="M105,98 V184" stroke-width="14"></path>
+          <path d="M56,105 H154" stroke-width="14"></path>
+          <path d="M102,216 V298 H256" stroke-width="8"></path>
+          <path d="M186,102 H298 V184" stroke-width="8"></path>
+          <path d="M295,216 V295 H337" stroke-width="14"></path>
+          <path d="M337,288 V337 H288" stroke-width="14"></path>
+          <path d="M256,339 H61 V144" stroke-width="10"></path>
         </g>
       </svg>
       <div class="text">
