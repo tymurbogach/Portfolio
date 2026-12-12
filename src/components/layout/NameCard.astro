@@ -90,7 +90,9 @@ const roleChars = [...role.trim().toUpperCase()];
     align-items: stretch;
     gap: 0.4167em;
     height: 1.1667em;
-    color: var(--foreground);
+    /* The cell sets the text colour (foreground at rest, the hover pair on
+       hover). Inherit it so the name stays legible on the hover background. */
+    color: inherit;
   }
 
   .sello {
