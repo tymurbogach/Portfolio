@@ -1,11 +1,11 @@
 <svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M1023.68 0H0V1023.68H1023.68V0Z" fill="#1C120A"/>
-<path d="M204.75 215.411H808.27V631.264" stroke-width="21.3258" stroke="#00D7FF"/>
-<path d="M309.247 294.317V477.719" stroke-width="29.8561" stroke="#00D7FF"/>
-<path d="M204.75 309.245H413.743" stroke-width="29.8561" stroke="#00D7FF"/>
-<path d="M302.849 545.961V720.833H631.266" stroke-width="17.0607" stroke="#00D7FF"/>
-<path d="M481.986 302.847H720.835V477.719" stroke-width="17.0607" stroke="#00D7FF"/>
-<path d="M714.437 545.961V714.435H804.005" stroke-width="29.8561" stroke="#00D7FF"/>
-<path d="M804.005 699.507V804.004H699.509" stroke-width="29.8561" stroke="#00D7FF"/>
-<path d="M631.266 808.269H215.413V392.416" stroke-width="21.3258" stroke="#00D7FF"/>
+<path d="M1024 0H0V1024H1024V0Z" fill="#1C120A"/>
+<path d="M204.814 220.669H803.334V672.53" stroke-width="31.6998" stroke="#00D7FF"/>
+<path d="M292.016 292.011V490.193" stroke-width="31.6998" stroke="#00D7FF"/>
+<path d="M292.016 533.797V731.989H672.532" stroke-width="31.6998" stroke="#00D7FF"/>
+<path d="M204.814 292.011H379.217" stroke-width="31.6998" stroke="#00D7FF"/>
+<path d="M422.818 292.011H731.988V490.193" stroke-width="31.6998" stroke="#00D7FF"/>
+<path d="M731.988 533.797V731.989H803.334" stroke-width="31.6998" stroke="#00D7FF"/>
+<path d="M803.334 716.134V803.331H716.133" stroke-width="31.6998" stroke="#00D7FF"/>
+<path d="M672.532 803.331H220.669V351.47" stroke-width="31.6998" stroke="#00D7FF"/>
 </svg>

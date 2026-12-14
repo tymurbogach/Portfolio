@@ -25,26 +25,27 @@ const roleChars = [...role.trim().toUpperCase()];
   >
     <!--
       Brand lockup (Figma "Lockup"). 1em = name font size.
-      The mark is the A7a pattern, strokes only; its colour follows the theme.
+      The mark is the A4 pattern, strokes only; its colour follows the theme.
       The text column is exactly as tall as the sello: the name cap-height
       touches the top edge, the role baseline touches the bottom edge.
       Fonts and colours come from the active theme variables.
     -->
     <div class="lockup">
-      <svg class="sello" viewBox="56 56 288 288" aria-hidden="true">
+      <svg class="sello" viewBox="16 16 399.84 399.84" aria-hidden="true">
         <g
           class="stroke-[var(--accent)] can-hover:group-hover:stroke-current"
           fill="none"
+          stroke-width="20.637"
           stroke-linejoin="miter"
         >
-          <path d="M56,61 H339 V256" stroke-width="10"></path>
-          <path d="M105,98 V184" stroke-width="14"></path>
-          <path d="M56,105 H154" stroke-width="14"></path>
-          <path d="M102,216 V298 H256" stroke-width="8"></path>
-          <path d="M186,102 H298 V184" stroke-width="8"></path>
-          <path d="M295,216 V295 H337" stroke-width="14"></path>
-          <path d="M337,288 V337 H288" stroke-width="14"></path>
-          <path d="M256,339 H61 V144" stroke-width="10"></path>
+          <path d="M16 26.3191H405.52V320.396"></path>
+          <path d="M72.752 72.7522V201.733"></path>
+          <path d="M72.752 230.109V359.09H320.396"></path>
+          <path d="M16 72.7522H129.504"></path>
+          <path d="M157.88 72.7522H359.09V201.733"></path>
+          <path d="M359.09 230.109V359.09H405.52"></path>
+          <path d="M405.52 348.771V405.523H348.771"></path>
+          <path d="M320.396 405.523H26.319V111.446"></path>
         </g>
       </svg>
       <div class="text">
@@ -99,6 +100,9 @@ const roleChars = [...role.trim().toUpperCase()];
     flex: none;
     width: 1.1667em;
     height: 1.1667em;
+    /* The strokes reach the viewBox edge. On a fractional position the
+       viewport clip eats up to one pixel of the outer line. */
+    overflow: visible;
   }
 
   .text {
